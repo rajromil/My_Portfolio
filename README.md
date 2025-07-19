@@ -22,8 +22,8 @@ A modern, responsive portfolio website built with React and JavaScript.
 
 1. Clone the repository:
 ```bash
-git clone <your-repo-url>
-cd romil-raj-portfolio
+git clone https://github.com/rajromil/My_Portfolio.git
+cd My_Portfolio
 ```
 
 2. Install dependencies:
