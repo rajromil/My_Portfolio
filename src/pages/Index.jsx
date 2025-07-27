@@ -282,7 +282,7 @@ const Hero = () => {
                 <div className="absolute inset-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 p-1 group-hover:from-purple-500 group-hover:to-pink-500 transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-purple-500/60 transform group-hover:scale-105">
                   <div className="w-full h-full rounded-full bg-gray-800 flex items-center justify-center overflow-hidden transition-all duration-700 group-hover:scale-110 group-hover:shadow-inner relative">
                     <img 
-                      src="/src/assets/profile-photo.jpeg" 
+                      src="/profile-photo.jpeg" 
                       alt="Romil Raj - Full Stack Developer"
                       className="w-full h-full object-cover rounded-full transition-all duration-700 group-hover:scale-110 group-hover:brightness-110 group-hover:contrast-110"
                       onError={(e) => {
@@ -405,7 +405,13 @@ const About = () => {
     { name: 'React', level: 90, color: 'from-blue-400 to-blue-600', icon: 'https://img.icons8.com/?size=100&id=wPohyHO_qO1a&format=png&color=000000', iconType: 'image', shadow: 'shadow-blue-500/30' },
     { name: 'Node.js', level: 85, color: 'from-green-400 to-green-600', icon: 'https://img.icons8.com/?size=100&id=54087&format=png&color=000000', iconType: 'image', shadow: 'shadow-green-500/30' },
     { name: 'Express.js', level: 80, color: 'from-gray-500 to-gray-700', icon: 'https://img.icons8.com/?size=100&id=kg46nzoJrmTR&format=png&color=000000', iconType: 'image', shadow: 'shadow-gray-500/30' },
-    { name: 'MongoDB', level: 80, color: 'from-green-200 to-green-700', icon: 'https://img.icons8.com/?size=100&id=8rKdRqZFLurS&format=png&color=000000', iconType: 'image', shadow: 'shadow-green-500/30' }
+    { name: 'MongoDB', level: 80, color: 'from-green-200 to-green-700', icon: 'https://img.icons8.com/?size=100&id=8rKdRqZFLurS&format=png&color=000000', iconType: 'image', shadow: 'shadow-green-500/30' },
+    { name: 'GitHub', level: 88, color: 'from-gray-600 to-gray-800', icon: 'https://img.icons8.com/?size=100&id=3tC9EQumUAuq&format=png&color=000000', iconType: 'image', shadow: 'shadow-gray-500/30' },
+    { name: 'C++', level: 82, color: 'from-blue-600 to-indigo-700', icon: 'https://img.icons8.com/?size=100&id=40669&format=png&color=000000', iconType: 'image', shadow: 'shadow-blue-600/30' },
+    { name: 'Java', level: 80, color: 'from-red-500 to-orange-600', icon: 'https://img.icons8.com/?size=100&id=13679&format=png&color=000000', iconType: 'image', shadow: 'shadow-red-500/30' },
+    { name: 'Python', level: 85, color: 'from-green-500 to-blue-600', icon: 'https://img.icons8.com/?size=100&id=13441&format=png&color=000000', iconType: 'image', shadow: 'shadow-green-500/30' },
+    { name: 'SQL', level: 78, color: 'from-purple-500 to-pink-600', icon: 'https://img.icons8.com/?size=100&id=UFXRpPFebwa2&format=png&color=000000', iconType: 'image', shadow: 'shadow-purple-500/30' },
+    { name: 'ChatGPT', level: 90, color: 'from-emerald-400 to-teal-600', icon: 'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg', iconType: 'image', shadow: 'shadow-emerald-500/30' }
   ];
 
   return (
@@ -436,7 +442,7 @@ const About = () => {
               <Code className="animate-bounce" />
               Skills & Technologies
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4">
               {skills.map((skill, index) => (
                 <div
                   key={skill.name}
@@ -496,10 +502,10 @@ const About = () => {
               <div className="bg-gradient-to-r from-gray-800/50 to-gray-700/50 p-6 rounded-lg border border-gray-600 hover:border-blue-500/30 transition-all duration-300">
                 <p className="mb-4">
                   I'm a passionate Full Stack Developer with expertise in modern web technologies. 
-                  I love creating innovative digital experiences that solve real-world problems.
+                  I love creating innovative digital experiences that solve real-world problems. With over 600+ Data Structures and Algorithm questions solved across various platforms, I constantly sharpen my problem-solving skills and enjoy tackling complex algorithmic challenges. This strong foundation in DSA helps me write efficient, optimized code and approach development with a analytical mindset.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {['Problem Solver', 'Creative Thinker', 'Team Player'].map((trait, index) => (
+                  {['Problem Solver', 'Creative Thinker', 'Team Player', 'DSA Enthusiast', 'Algorithm Expert'].map((trait, index) => (
                     <span 
                       key={trait}
                       className="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm hover:bg-blue-500/30 transition-colors cursor-default"
@@ -511,23 +517,200 @@ const About = () => {
               </div>
               
               <div className="bg-gradient-to-r from-gray-800/50 to-gray-700/50 p-6 rounded-lg border border-gray-600 hover:border-purple-500/30 transition-all duration-300">
-                <p className="mb-4">
-                  Currently pursuing Bachelor's in Computer Science and always learning new technologies.
-                  I believe in writing clean, efficient code and creating user-friendly interfaces.
-                </p>
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    {/* BIT Mesra College Logo */}
+                    <div className="w-16 h-16 flex items-center justify-center overflow-hidden">
+                      <img 
+                        src="/bit-mesra-logo.png" 
+                        alt="BIRLA INSTITUTE OF TECHNOLOGY Mesra Logo"
+                        className="w-14 h-14 object-contain"
+                        onError={(e) => {
+                          // Fallback to gradient placeholder if image fails to load
+                          e.target.style.display = 'none';
+                          e.target.parentElement.innerHTML = '<div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold text-lg">BIT</div>';
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-blue-400 mb-2">Education</h4>
+                    <p className="mb-2">
+                      Currently pursuing <strong>Bachelor of Technology (B.Tech)</strong> in <strong>Electronics and Communication Engineering</strong> from <strong>BIRLA INSTITUTE OF TECHNOLOGY</strong>, Mesra, Ranchi, India.
+                    </p>
+                    <p className="mb-3">
+                      This technical foundation combined with my passion for software development gives me a unique perspective in creating efficient, well-architected solutions. I believe in writing clean, efficient code and creating user-friendly interfaces while maintaining strong engineering principles.
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {['Engineering Mindset', 'Technical Foundation', 'Innovation', 'Research Oriented'].map((skill, index) => (
+                        <span 
+                          key={skill}
+                          className="bg-purple-500/20 text-purple-300 px-2 py-1 rounded-full text-xs hover:bg-purple-500/30 transition-colors cursor-default"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
                 <div className="flex items-center gap-4 text-sm text-gray-400">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
                     <span>Available for opportunities</span>
                   </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+                    <span>Open to collaborations</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-r from-gray-800/50 to-gray-700/50 p-6 rounded-lg border border-gray-600 hover:border-green-500/30 transition-all duration-300">
+                <h4 className="text-lg font-semibold text-green-400 mb-4">Leadership & Responsibilities</h4>
+                <div className="space-y-4">
+                  <div className="border-l-4 border-purple-500 pl-4">
+                    <div className="flex items-start gap-3 mb-2">
+                      <div className="flex-shrink-0">
+                        {/* ECE Society Logo */}
+                        <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
+                          <img 
+                            src="/ece-society-logo.png" 
+                            alt="ECE Society Logo"
+                            className="w-10 h-10 object-contain"
+                            onError={(e) => {
+                              // Fallback to gradient placeholder if image fails to load
+                              e.target.style.display = 'none';
+                              e.target.parentElement.innerHTML = '<div class="w-10 h-10 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">ECE</div>';
+                            }}
+                          />
+                        </div>
+                      </div>
+                     
+                      <div className="flex-1">
+                        <h5 className="font-semibold text-purple-400">Software Coordinator</h5>
+                        <p className="text-sm text-gray-400 mb-1">ECE Society, BIT Mesra • 2025 – Present</p>
+                      </div>
+                    </div>
+                    <p className="text-sm ml-15">Organized Coding events and quizzes for TECH-A-THON event on Unstop with 3000+ participants; conducted coding contests, tech events, and workshops on programming for juniors in college.</p>
+                  </div>
+                  
+                  <div className="border-l-4 border-blue-500 pl-4">
+                    <div className="flex items-start gap-3 mb-2">
+                      <div className="flex-shrink-0">
+                        {/* 180 Degrees Consulting Logo */}
+                        <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
+                          <img 
+                            src="/180degrees-logo.jpg" 
+                            alt="180 Degrees Consulting Logo"
+                            className="w-10 h-10 object-contain"
+                            onError={(e) => {
+                              // Fallback to gradient placeholder if image fails to load
+                              e.target.style.display = 'none';
+                              e.target.parentElement.innerHTML = '<div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">180°</div>';
+                            }}
+                          />
+                        </div>
+                      </div>
+                       <div className="flex-1">
+                        <h5 className="font-semibold text-blue-400">Technical Consultant</h5>
+                        <p className="text-sm text-gray-400 mb-1">180 Degrees Consulting BIT Mesra • 2025 – Present</p>
+                      </div>
+                    </div>
+                    <p className="text-sm ml-15">Built resources module for the Website using React, Node.js and Express to provide 24/7 academic access to study materials for 500+ users. Integrated and tested REST APIs using Postman.</p>
+                  </div>
+                  
+                  <div className="border-l-4 border-yellow-500 pl-4">
+                    <div className="flex items-start gap-3 mb-2">
+                      <div className="flex-shrink-0">
+                        {/* NSS Logo */}
+                        <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
+                          <img 
+                            src="/nss-logo.png" 
+                            alt="NSS BIT Mesra Logo"
+                            className="w-10 h-10 object-contain"
+                            onError={(e) => {
+                              // Fallback to gradient placeholder if image fails to load
+                              e.target.style.display = 'none';
+                              e.target.parentElement.innerHTML = '<div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">NSS</div>';
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <h5 className="font-semibold text-yellow-400">Joint Treasurer</h5>
+                        <p className="text-sm text-gray-400 mb-1">NSS BIT Mesra • 2025 – Present</p>
+                      </div>
+                    </div>
+                    <p className="text-sm ml-15">Managed finances for social events; volunteered for Jubilee Celebration with the President of India as chief guest.</p>
+                  </div>
+                  
+                  <div className="border-l-4 border-pink-500 pl-4">
+                    <div className="flex items-start gap-3 mb-2">
+                      <div className="flex-shrink-0">
+                        {/* Ehsaas Dramatics Society Logo */}
+                        <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
+                          <img 
+                            src="/ehsaas-dramatics-logo.jpg" 
+                            alt="Ehsaas Dramatics Society Logo"
+                            className="w-10 h-10 object-contain"
+                            onError={(e) => {
+                              // Fallback to gradient placeholder if image fails to load
+                              e.target.style.display = 'none';
+                              e.target.parentElement.innerHTML = '<div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">🎭</div>';
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <h5 className="font-semibold text-pink-400">Stage Play Coordinator & Actor</h5>
+                        <p className="text-sm text-gray-400 mb-1">Ehsaas Dramatics Society, BIT Mesra • 2025 – Present</p>
+                      </div>
+                    </div>
+                    <p className="text-sm ml-15">Led stage productions, coordinated rehearsals, managed backstage operations, and performed in key roles. Enhanced creative expression and teamwork skills through theatrical performances.</p>
+                  </div>
                 </div>
               </div>
 
               <div className="bg-gradient-to-r from-gray-800/50 to-gray-700/50 p-6 rounded-lg border border-gray-600 hover:border-pink-500/30 transition-all duration-300">
-                <p>
-                  When I'm not coding, you can find me exploring new frameworks, contributing to open source,
-                  or sharing knowledge with the developer community. I'm always excited about the next challenge!
-                </p>
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    {/* GSSoC 2025 Logo */}
+                    <div className="w-16 h-16 flex items-center justify-center overflow-hidden">
+                      <img 
+                        src="/gssoc-2025-logo.png" 
+                        alt="GirlScript Summer of Code 2025 Logo"
+                        className="w-14 h-14 object-contain"
+                        onError={(e) => {
+                          // Fallback to gradient placeholder if image fails to load
+                          e.target.style.display = 'none';
+                          e.target.parentElement.innerHTML = '<div class="w-14 h-14 bg-gradient-to-br from-pink-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">GSSoC</div>';
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-pink-400 mb-2 flex items-center gap-2">
+                      Open Source Contributions
+                      <span className="text-xs bg-pink-500/20 text-pink-300 px-2 py-1 rounded-full">2025</span>
+                    </h4>
+                    <p className="mb-3">
+                      When I'm not coding, you can find me exploring new frameworks, contributing to open source projects, and solving algorithmic challenges. I'm an active contributor to <strong>GirlScript Summer of Code (GSSoC) 2025</strong>, where I collaborate with developers worldwide to build impactful solutions and give back to the developer community.
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {['Open Source Contributor', 'Community Builder', 'Knowledge Sharing', 'GSSoC 2025'].map((activity, index) => (
+                        <span 
+                          key={activity}
+                          className="bg-pink-500/20 text-pink-300 px-2 py-1 rounded-full text-xs hover:bg-pink-500/30 transition-colors cursor-default"
+                        >
+                          {activity}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-sm text-gray-400">
+                      I'm always excited about the next challenge and love sharing knowledge with fellow developers!
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1005,8 +1188,6 @@ const Footer = () => {
 };
 
 const Index = () => {
-  console.log("Portfolio with Tailwind CSS and dynamic animations loaded");
-  
   return (
     <div className="overflow-x-hidden">
       <Navigation />
