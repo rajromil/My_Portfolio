@@ -282,7 +282,7 @@ const Hero = () => {
                 <div className="absolute inset-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 p-1 group-hover:from-purple-500 group-hover:to-pink-500 transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-purple-500/60 transform group-hover:scale-105">
                   <div className="w-full h-full rounded-full bg-gray-800 flex items-center justify-center overflow-hidden transition-all duration-700 group-hover:scale-110 group-hover:shadow-inner relative">
                     <img 
-                      src="/profile-photo.jpeg" 
+                      src="/profile-photo.png" 
                       alt="Romil Raj - Full Stack Developer"
                       className="w-full h-full object-cover rounded-full transition-all duration-700 group-hover:scale-110 group-hover:brightness-110 group-hover:contrast-110"
                       onError={(e) => {
@@ -314,7 +314,7 @@ const Hero = () => {
             <div className="text-center lg:text-left order-1 lg:order-2 flex-1 max-w-2xl">
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
                 Hi, I'm{' '}
-                <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent font-bold">
+                <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent font-bold hover:from-purple-400 hover:via-pink-500 hover:to-red-500 transition-all duration-700 cursor-pointer hover:scale-105 transform inline-block hover:animate-pulse hover:drop-shadow-2xl hover:text-shadow-glow">
                   ROMIL RAJ
                 </span>
               </h1>
@@ -727,34 +727,40 @@ const Projects = () => {
 
   const projects = [
     {
-      title: 'E-Commerce Platform',
-      description: 'Full-stack e-commerce solution with React and Node.js, featuring real-time inventory management, secure payment processing, and an intuitive admin dashboard.',
-      tech: ['React', 'Node.js', 'MongoDB', 'Stripe', 'Socket.io'],
-      gradient: 'from-blue-500 to-purple-600',
-      bgColor: 'from-blue-500/10 to-purple-600/10',
+      title: 'Learn-Ton LMS',
+      description: 'Complete Learning Management System with modern UI for seamless online learning. Features course management, progress tracking, secure payments with Stripe, video storage with Cloudinary, and user authentication with Clerk.',
+      tech: ['React 18', 'Node.js', 'Express.js', 'MongoDB', 'Stripe', 'Cloudinary', 'Clerk'],
+      gradient: 'from-purple-500 to-indigo-600',
+      bgColor: 'from-purple-500/10 to-indigo-600/10',
+      status: 'Live - Being Updated',
+      icon: '🏮',
+      shadow: 'shadow-purple-500/30',
+      demoUrl: '#', // Add your demo URL here
+      codeUrl: '#' // Add your GitHub repo URL here
+    },
+    {
+      title: 'Crypto Coin Watch',
+      description: 'Responsive website showing real-time crypto data with price fluctuations. Integrated CoinGecko API for live charts, trending coins, and detailed statistics. Features dynamic routing and auto-scrolling carousel with optimized dark-themed UI.',
+      tech: ['React.js', 'Material-UI', 'Context API', 'CoinGecko API', 'Netlify'],
+      gradient: 'from-yellow-500 to-orange-600',
+      bgColor: 'from-yellow-500/10 to-orange-600/10',
       status: 'Live',
-      icon: '🛒',
-      shadow: 'shadow-blue-500/30'
+      icon: '₿',
+      shadow: 'shadow-yellow-500/30',
+      demoUrl: 'https://crypto-coinwatch.netlify.app/', 
+      codeUrl: 'https://github.com/rajromil/Crypto_Coin_Watch' 
     },
     {
-      title: 'Task Management App',
-      description: 'Collaborative task management with real-time updates, team collaboration features, advanced project tracking, and integrated time tracking.',
-      tech: ['React', 'Socket.io', 'Express', 'PostgreSQL', 'Redis'],
-      gradient: 'from-green-500 to-blue-600',
-      bgColor: 'from-green-500/10 to-blue-600/10',
-      status: 'In Development',
-      icon: '📋',
-      shadow: 'shadow-green-500/30'
-    },
-    {
-      title: 'Weather App',
-      description: 'Mobile-responsive weather application with geolocation, 7-day forecasts, beautiful weather animations, and customizable weather alerts.',
-      tech: ['React Native', 'API Integration', 'Redux', 'Expo'],
-      gradient: 'from-orange-500 to-red-600',
-      bgColor: 'from-orange-500/10 to-red-600/10',
+      title: 'Quark Quiz Game',
+      description: 'Fun and humorous India-themed quiz with 10 quirky questions. Features clean responsive design, background music, meme-style sound effects, instant feedback, real-time score tracking, and personalized result messages.',
+      tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Audio API'],
+      gradient: 'from-orange-500 to-green-600',
+      bgColor: 'from-orange-500/10 to-green-600/10',
       status: 'Completed',
-      icon: '🌤',
-      shadow: 'shadow-orange-500/30'
+      icon: '💡',
+      shadow: 'shadow-orange-500/30',
+      demoUrl: '#', 
+      codeUrl: '#' 
     }
   ];
 
@@ -845,14 +851,24 @@ const Projects = () => {
                   ))}
                 </div>
                 <div className="flex gap-4">
-                  <button className="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 group">
+                  <a 
+                    href={projects[selectedProject].demoUrl || '#'} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 group"
+                  >
                     <ExternalLink size={16} className="group-hover:animate-bounce" />
                     <span>Live Demo</span>
-                  </button>
-                  <button className="flex items-center gap-2 border border-gray-600 hover:border-blue-500 text-gray-300 hover:text-white px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 group">
+                  </a>
+                  <a 
+                    href={projects[selectedProject].codeUrl || '#'} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 border border-gray-600 hover:border-blue-500 text-gray-300 hover:text-white px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105 group"
+                  >
                     <Github size={16} className="group-hover:animate-bounce" />
                     <span>Source Code</span>
-                  </button>
+                  </a>
                 </div>
               </div>
               <div className="relative">
@@ -924,14 +940,24 @@ const Projects = () => {
               </div>
               
               <div className="flex gap-3">
-                <button className="flex items-center gap-1 text-blue-400 hover:text-blue-300 transition-colors text-sm group-hover:scale-110 transform duration-300">
+                <a 
+                  href={project.demoUrl || '#'} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-blue-400 hover:text-blue-300 transition-colors text-sm group-hover:scale-110 transform duration-300"
+                >
                   <ExternalLink size={14} />
                   <span>Demo</span>
-                </button>
-                <button className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors text-sm group-hover:scale-110 transform duration-300">
+                </a>
+                <a 
+                  href={project.codeUrl || '#'} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors text-sm group-hover:scale-110 transform duration-300"
+                >
                   <Github size={14} />
                   <span>Code</span>
-                </button>
+                </a>
               </div>
             </div>
           ))}
