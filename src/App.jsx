@@ -6,8 +6,6 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const App = () => {
-  console.log("App component loaded");
-  
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>

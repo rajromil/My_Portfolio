@@ -44,33 +44,6 @@ npm run dev
 npm run build
 ```
 
-## 📁 Project Structure
-
-```
-src/
-├── components/          # Reusable UI components
-│   ├── ui/             # shadcn/ui components
-│   ├── About.jsx       # About section
-│   ├── Contact.jsx     # Contact section
-│   ├── Hero.jsx        # Hero section
-│   ├── Navigation.jsx  # Navigation component
-│   └── Projects.jsx    # Projects showcase
-├── pages/              # Page components
-├── assets/             # Static assets
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions
-```
-
-## 🎨 Customization
-
-The portfolio is designed to be easily customizable:
-
-- Update personal information in the components
-- Add your own projects in the Projects component
-- Modify colors and styling in the Tailwind configuration
-- Add new sections as needed
-
-
 ## 👨‍💻 Author
 
 **Romil Raj**

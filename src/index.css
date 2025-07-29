@@ -392,4 +392,84 @@
     background: hsl(var(--card) / 0.8);
     border: 1px solid hsl(var(--border) / 0.2);
   }
+
+  /* ChatBot Animations */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+  }
+
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .animate-bounce-in {
+    animation: bounce-in 0.6s ease-out;
+  }
+
+  /* Botpress v3.2 Custom Styling */
+  #bp-web-widget {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  #bp-web-widget iframe {
+    border-radius: 0 !important;
+    background: rgba(17, 24, 39, 0.3) !important;
+  }
+
+  /* Hide Botpress branding and adjust layout */
+  [data-testid="chat-widget"] {
+    background: rgba(17, 24, 39, 0.3) !important;
+    border: none !important;
+  }
+
+  /* Style Botpress messages to match your theme */
+  [data-testid="message-container"] {
+    background: rgba(55, 65, 81, 0.7) !important;
+    border: 1px solid rgba(107, 114, 128, 0.5) !important;
+    color: rgb(243, 244, 246) !important;
+  }
+
+  /* Style user messages */
+  [data-testid="user-message"] {
+    background: linear-gradient(to right, rgb(59, 130, 246), rgb(147, 51, 234)) !important;
+    color: white !important;
+  }
+
+  /* Style input area */
+  [data-testid="composer"] {
+    background: rgba(55, 65, 81, 0.5) !important;
+    border-top: 1px solid rgba(107, 114, 128, 0.5) !important;
+  }
+
+  [data-testid="composer-input"] {
+    background: rgba(55, 65, 81, 0.5) !important;
+    color: white !important;
+    border: 1px solid rgba(107, 114, 128, 0.5) !important;
+  }
+
+  [data-testid="send-button"] {
+    background: linear-gradient(to right, rgb(59, 130, 246), rgb(147, 51, 234)) !important;
+  }
 }
