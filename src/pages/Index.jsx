@@ -735,9 +735,8 @@ const Projects = () => {
       status: 'Live - Being Updated',
       icon: '🏮',
       shadow: 'shadow-purple-500/30',
-      demoUrl: '#', // Add your demo URL here
-      codeUrl: '#' // Add your GitHub repo URL here
-    },
+      demoUrl: 'https://lms-full-stack-psi-eight.vercel.app/', 
+      codeUrl: 'https://github.com/rajromil/Learn-Ton'    },
     {
       title: 'Crypto Coin Watch',
       description: 'Responsive website showing real-time crypto data with price fluctuations. Integrated CoinGecko API for live charts, trending coins, and detailed statistics. Features dynamic routing and auto-scrolling carousel with optimized dark-themed UI.',
