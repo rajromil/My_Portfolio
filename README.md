@@ -38,7 +38,7 @@ npm run dev
 
 4. Open your browser and visit `http://localhost:8080`
 
-## 🏗️ Build for Production
+
 
 ```bash
 npm run build
