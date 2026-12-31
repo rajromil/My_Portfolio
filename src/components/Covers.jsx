@@ -10,9 +10,10 @@ const Scope = () => (
   <div className="cover scope">
     <svg viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">
       <path className="grid" d={`${Array.from({ length: 11 }, (_, i) => `M${i * 80} 0V400`).join('')}${Array.from({ length: 6 }, (_, i) => `M0 ${i * 80}H800`).join('')}`} />
+      <path className="second" d={wave((t) => Math.sin(t * 62.8) * 0.5)} />
       <path className="trace" d={wave((t) => Math.sin(t * 31.4) * (0.55 + 0.45 * Math.sin(t * 6.283)))} />
     </svg>
-    <em>Tech-A-Thon</em><img src="ece-society-logo.webp" alt="" />
+    <u /><em>Tech-A-Thon</em><span className="ping"><img src="ece-society-logo.webp" alt="" /></span>
   </div>
 );
 
@@ -22,11 +23,13 @@ const Ticks = () => {
   return <div className="cover ticks"><svg viewBox="0 0 448 198" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{cells}</svg><b>900+</b><i>one square each, go on, count</i></div>;
 };
 
+// Moving over the card carries a spotlight, and the light finds a scene on the dark stage.
 const Stage = () => (
   <div className="cover stage">
+    <img className="scene" src="photos/stage-duo.webp" alt="" loading="lazy" />
     <div className="beam" /><div className="drape" /><div className="drape right" />
     <em>Ehsaas</em>
-    <img src="ehsaas-dramatics-logo.jpg" alt="" />
+    <img className="mask" src="ehsaas-dramatics-logo.jpg" alt="" />
   </div>
 );
 
@@ -41,18 +44,29 @@ const Postcard = () => (
 
 const Nss = () => (
   <div className="cover nss">
-    <svg viewBox="-100 -100 200 200" aria-hidden="true"><g className="turn"><circle r="92" /><circle className="hub" r="18" />{Array.from({ length: 8 }, (_, i) => <path key={i} transform={`rotate(${i * 45})`} d="M-4 -18L-7 -84H7L4 -18Z" />)}{Array.from({ length: 24 }, (_, i) => <circle className="stud" key={i} r="2.6" transform={`rotate(${i * 15}) translate(0 -92)`} />)}</g></svg>
-    <em>Not me,<br />but you</em><img src="nss-logo.webp" alt="" />
+    <svg viewBox="-100 -100 200 200" aria-hidden="true"><g className="push"><g className="turn"><circle r="92" /><circle className="hub" r="18" />{Array.from({ length: 8 }, (_, i) => <path key={i} transform={`rotate(${i * 45})`} d="M-4 -18L-7 -84H7L4 -18Z" />)}{Array.from({ length: 24 }, (_, i) => <circle className="stud" key={i} r="2.6" transform={`rotate(${i * 15}) translate(0 -92)`} />)}</g></g></svg>
+    <em><span>Not me,</span><span>but you</span></em><img src="nss-logo.webp" alt="" />
   </div>
 );
 
-const Dc180 = () => <div className="cover dc"><b>180°</b><i>same thing, other way up</i><img src="180degrees-logo.jpg" alt="" /></div>;
+const Dc180 = () => (
+  <div className="cover dc">
+    <svg viewBox="-100 -100 200 200" aria-hidden="true">{Array.from({ length: 72 }, (_, i) => <path key={i} transform={`rotate(${i * 5})`} d={`M0 -96V${i % 6 ? -90 : -82}`} />)}</svg>
+    <div className="dial"><b>180°</b></div><i>same thing, other way up</i><img src="180degrees-logo.jpg" alt="" />
+  </div>
+);
 
-const Hyderabad = () => (
-  <div className="cover hyd">
-    <em>Hyderabad</em>
-    <pre>{'- 30 minutes, by hand\n'}<ins>{'+ 1 command, a few seconds'}</ins></pre>
-    <i>that was my summer</i>
+// The Arcesium card: the logo draws itself, and a slow manual job turns into one command.
+const digits = seeded(41);
+const FEED = Array.from({ length: 9 }, () => Array.from({ length: 26 }, () => String(Math.floor(digits() * 9000) + 1000)).join('\n'));
+const Arcesium = () => (
+  <div className="cover arc">
+    <div className="feed" aria-hidden="true">{FEED.map((f, i) => <pre key={i} style={{ '--n': i }}>{f}{'\n'}{f}</pre>)}</div>
+    <div className="brand">
+      <svg viewBox="30 24 290 280" aria-hidden="true"><path className="a" pathLength="1" d="M58 276L262 60Q288 38 288 72V258Q288 292 262 268L190 193" /><path className="glint" pathLength="1" d="M58 276L262 60Q288 38 288 72V258Q288 292 262 268L190 193" /><path className="bar" d="M63 52L138 133" /></svg>
+      <strong>{[...'Arcesium'].map((l, i) => <span key={i} style={{ '--n': i }}>{l}</span>)}</strong>
+    </div>
+    <div className="job-was"><s>30 minutes, by hand</s><b>1 command, a few seconds</b><i /></div>
   </div>
 );
 
@@ -68,7 +82,7 @@ const Socket = () => (
   </div>
 );
 
-const covers = { chalk: Chalkboard, exam: ExamPaper, gate: Gate, postcard: Postcard, scope: Scope, ticks: Ticks, stage: Stage, nss: Nss, dc180: Dc180, hyderabad: Hyderabad, socket: Socket };
+const covers = { chalk: Chalkboard, exam: ExamPaper, gate: Gate, postcard: Postcard, scope: Scope, ticks: Ticks, stage: Stage, nss: Nss, dc180: Dc180, arcesium: Arcesium, socket: Socket };
 export default function Cover({ kind }) {
   const Art = covers[kind];
   return <Art />;

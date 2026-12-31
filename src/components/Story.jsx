@@ -9,6 +9,13 @@ import { clamp, reduced, smooth, wireExit } from './wire';
 
 const small = (name) => `photos/small/${name}.webp`;
 
+// Tells the drawing where the pointer is, from 0 to 1 across and down the card.
+const follow = (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--px', ((e.clientX - r.left) / r.width).toFixed(3));
+  e.currentTarget.style.setProperty('--py', ((e.clientY - r.top) / r.height).toFixed(3));
+};
+
 const Card = ({ c, i }) => {
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
@@ -17,7 +24,7 @@ const Card = ({ c, i }) => {
   const slides = c.artFirst ? [art, ...photos] : [...photos, art];
   return (
     <article className="chapter" data-i={i}>
-      <div className={`flip${open ? ' open' : ''}`}>
+      <div className={`flip${open ? ' open' : ''}`} onPointerMove={follow}>
         <div className="front" inert={open}>{slides[at].view}<button type="button" className="read" onClick={() => setOpen(true)}>Read it</button><span>{c.year}</span></div>
         <div className="back" inert={!open}>
           {c.read?.map((t) => <p key={t}>{t}</p>)}

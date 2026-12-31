@@ -56,7 +56,7 @@ export const chapters = [
     read: ['I have solved more than 900 programming problems so far, across four sites.', 'My best contest so far put me 194th in the world, in CodeChef Starters 205.'],
   },
   {
-    cover: 'stage', year: 'Ehsaas', short: 'Dramatics',
+    cover: 'stage', artFirst: true, year: 'Ehsaas', short: 'Dramatics',
     title: 'Then I got a stage', sub: 'Ehsaas Dramatics Society, coordinator and actor',
     photos: [
       { name: 'stage-duo', look: 'curtain', alt: 'Romil and another actor in a scene on stage', at: '50% 22%' },
@@ -66,7 +66,7 @@ export const chapters = [
     read: ['I act in key roles and coordinate our stage plays.', 'That means leading productions, running rehearsals and managing everything backstage.'],
   },
   {
-    cover: 'nss', year: 'NSS', short: 'Treasurer',
+    cover: 'nss', artFirst: true, year: 'NSS', short: 'Treasurer',
     title: 'Someone had to keep the accounts', sub: 'National Service Scheme, Joint Treasurer',
     photos: [
       { name: 'nss-jubilee', look: 'print', page: '#17365f', alt: 'NSS volunteers at the Platinum Jubilee of BIT Mesra', note: 'Platinum Jubilee crew' },
@@ -80,7 +80,7 @@ export const chapters = [
     read: ['I built the study resources module of the website with React, Node.js and Express.', 'It gives more than 500 students their material at any hour.'],
   },
   {
-    cover: 'scope', year: 'ECE', short: 'Tech-A-Thon',
+    cover: 'scope', artFirst: true, year: 'ECE', short: 'Tech-A-Thon',
     title: 'Back to the signals', sub: 'ECE Society, Software Coordinator',
     photos: [
       { name: 'ece-talk', look: 'scope', alt: 'Romil giving a talk on satellites' },
@@ -92,7 +92,7 @@ export const chapters = [
   {
     // The plane that flies in before this card.
     flight: { from: { code: 'IXR', city: 'Ranchi' }, to: { code: 'HYD', city: 'Hyderabad' }, note: 'off to my internship!' },
-    cover: 'hyderabad', year: '2026', short: 'Arcesium',
+    cover: 'arcesium', artFirst: true, year: '2026', short: 'Arcesium',
     title: 'My first real engineering job', sub: 'Arcesium, Hyderabad, May to July',
     photos: [
       { name: 'arcesium-me', alt: 'Romil at the Arcesium office in Hyderabad', at: '50% 7%' },
