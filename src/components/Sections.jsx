@@ -38,24 +38,19 @@ const Projects = () => (
   </section>
 );
 
-const Achievements = () => {
-  const box = useRef(null);
-  const [open, setOpen] = useState(null);
-  return (
-    <section className="wins" id="wins">
-      <Via x={72} y={6} /><Via x={95} y={26} mx={98} /><Via x={96} y={70} mx={98} /><Via x={80} y={99} />
-      <h2>Small <em>victories</em></h2>
-      <ul>
-        {achievements.map((a) => (
-          <li key={a.name}><strong>{a.figure}</strong><div><h3>{a.name}</h3><p>{a.text}</p></div>
-            {a.certificate && <button type="button" onClick={() => { setOpen(a); box.current.showModal(); }}>See the certificate</button>}</li>
-        ))}
-      </ul>
-      <p className="links">{profiles.map((l) => <Out key={l.label} {...l} />)}</p>
-      <dialog ref={box} aria-label={open?.name}>{open && <img src={open.certificate} alt={`Certificate: ${open.name}`} />}<form method="dialog"><button>Close</button></form></dialog>
-    </section>
-  );
-};
+const Achievements = () => (
+  <section className="wins" id="wins">
+    <Via x={72} y={6} /><Via x={95} y={26} mx={98} /><Via x={96} y={70} mx={98} /><Via x={80} y={99} />
+    <h2>Small <em>victories</em></h2>
+    <ul>
+      {achievements.map((a) => (
+        <li key={a.name}><strong>{a.figure}</strong><div><h3>{a.name}</h3><p>{a.text}</p></div>
+          {a.certificate && <a className="cert" href={a.certificate} target="_blank" rel="noopener noreferrer" aria-label={`Certificate: ${a.name}`}>Certificate</a>}</li>
+      ))}
+    </ul>
+    <p className="links">{profiles.map((l) => <Out key={l.label} {...l} />)}</p>
+  </section>
+);
 
 const About = () => (
   <section className="about" id="about">

@@ -4,7 +4,7 @@
 // and add  { name, alt, note, look, at }  to that chapter's `photos`. See components/Photo.jsx for the looks.
 // `artFirst: true` shows the drawing before the photos.
 // Set  artFirst: true  to keep the drawn cover in front.
-// To add a certificate, set  certificate: 'photos/your-file.jpg'  on the achievement.
+// To add a certificate, set  certificate: 'https://...' (a link anyone can open)  on the achievement.
 
 export const person = {
   name: 'Romil Raj',
@@ -149,8 +149,8 @@ export const projects = [
 
 export const achievements = [
   { figure: '194th', name: 'in the world, CodeChef Starters 205', text: '4 stars, best rating 1833' },
-  { figure: 'Semi-finals', name: 'Flipkart GRID 8.0, national', text: 'more than 165,730 took part' },
-  { figure: '3,000', name: 'picked for Amazon ML Summer School 2025', text: 'over 60,000 applied, and I got in' },
+  { figure: 'Semi-finals', name: 'Flipkart GRID 8.0, national', text: 'more than 165,730 took part', certificate: 'https://drive.google.com/file/d/1FP4bSRQi9SYkFUbzh9JKrZJG248s8vlG/view' },
+  { figure: '1 of 3,000', name: 'picked for Amazon ML Summer School 2025', text: 'over 60,000 applied. Eight days of deep learning, generative AI, LLMs, reinforcement learning and more', certificate: 'https://drive.google.com/file/d/1gzDTm3F_dOLQ0HvR6g0qXbWNl3so-J7G/view' },
   { figure: 'Expert', name: 'on Codeforces', text: 'best rating 1620, and 1678 on LeetCode' },
   { figure: 'GSSoC', name: 'GirlScript Summer of Code 2025', text: 'pull requests, issues and docs for open source' },
 ];
