@@ -1,8 +1,9 @@
 // Everything the site says lives in this file.
 //
-// To add a photo: put the image in public/photos/ and set `src` on the matching
-// entry, for example  { src: 'photos/school.jpg', caption: 'Farewell day' }.
-// Entries without a `src` show a labelled empty frame.
+// To use a photo for a chapter, put it in public/photos/ and add
+//   photo: 'photos/your-file.jpg'
+// to that chapter. The photo then replaces the drawn cover.
+// To add a certificate, set  certificate: 'photos/your-file.jpg'  on the achievement.
 
 export const person = {
   name: 'Romil Raj',
@@ -14,120 +15,92 @@ export const person = {
   ],
 };
 
-// `local` is the station name in the scripts used on its board.
-export const stops = [
+// `cover` picks the drawing in src/components/Covers.jsx.
+export const chapters = [
   {
-    id: 'carmel', nav: 'Class 10', year: '2020', landmark: 'school',
-    local: ['कार्मेल कॉन्वेंट'], name: 'Carmel Convent', foot: 'Class X, ICSE',
-    title: 'It starts at school',
-    text: ['I finished Class 10 at Carmel Convent School with 93.4%.'],
-    missing: 'A memory from school goes here.',
-    photos: [{ caption: 'School days' }, { caption: 'Class 10 friends' }],
+    cover: 'marks', year: '2020', short: 'Class 10',
+    title: 'It switched on here', sub: 'Class 10, Carmel Convent School',
+    read: ['I finished Class 10 at Carmel Convent School with 93.4% in the ICSE boards.', 'This is as far back as the wire goes.'],
   },
   {
-    id: 'subhash', nav: 'Class 12', year: '2022', landmark: 'tank',
-    local: ['सुभाष पब्लिक स्कूल'], name: 'Subhash Public School', foot: 'Class XII Science, CBSE',
-    title: 'Two years of science',
-    text: ['I took science for Class 12 at Subhash Public School and finished with 90.4%. Engineering was the next stop.'],
-    missing: 'The entrance exam story goes here.',
-    photos: [{ caption: 'Class 12' }, { caption: 'The day I got into college' }],
+    cover: 'omr', year: '2022', short: 'Class 12',
+    title: 'Darken one circle only', sub: 'Class 12, Subhash Public School',
+    read: ['Science at Subhash Public School, 90.4% in the CBSE boards.', 'After that came the entrance exams, and after those came BIT Mesra.'],
   },
   {
-    id: 'mesra', nav: 'College', year: '2023', landmark: 'institute',
-    local: ['मेसरा'], name: 'BIT Mesra', foot: 'B.Tech, Electronics and Communication',
-    title: 'I came for electronics and stayed up for code',
-    text: [
-      'I joined Birla Institute of Technology, Mesra in 2023 to study electronics and communication. My CGPA is 8.9.',
-      'Somewhere along the way I got hooked on programming. More than 900 solved problems later, I still am.',
-    ],
-    photos: [{ caption: 'First day at BIT Mesra' }, { caption: 'Hostel life' }],
+    cover: 'scope', year: '2023', short: 'BIT Mesra',
+    title: 'I came for the signals', sub: 'Electronics and Communication, BIT Mesra',
+    read: ['I joined Birla Institute of Technology, Mesra in 2023 for a B.Tech in electronics and communication.', 'My CGPA is 8.9, and I graduate in 2027.'],
   },
   {
-    id: 'clubs', nav: 'Clubs', year: '2025', landmark: 'stage',
-    local: ['मंच'], name: 'The clubs', foot: 'Everything outside class',
-    title: 'Four clubs, four different jobs',
-    text: ['College taught me the most outside the classroom: running events, handling money, building for real users and standing on a stage.'],
-    photos: [{ caption: 'On stage with Ehsaas' }],
-    clubs: [
-      { logo: 'ece-society-logo.webp', name: 'ECE Society', role: 'Software Coordinator', text: 'Organised coding events and quizzes for Tech-A-Thon, which drew over 3,000 participants, and taught programming workshops for juniors.' },
-      { logo: '180degrees-logo.jpg', name: '180 Degrees Consulting', role: 'Technical Consultant', text: 'Built the resources module of the website, giving more than 500 students access to study material at any hour.' },
-      { logo: 'nss-logo.webp', name: 'NSS', role: 'Joint Treasurer', text: 'Managed the money for social events and volunteered at the Jubilee Celebration, where the President of India was chief guest.' },
-      { logo: 'ehsaas-dramatics-logo.jpg', name: 'Ehsaas Dramatics Society', role: 'Stage Play Coordinator and Actor', text: 'Led productions, ran rehearsals and backstage, and acted in key roles.' },
+    cover: 'ticks', year: '900+', short: 'Problems solved',
+    title: 'I stayed for the green ticks', sub: 'LeetCode, Codeforces, CodeChef, GeeksforGeeks',
+    read: ['I have solved more than 900 programming problems so far, across four sites.', 'My best contest so far put me 194th in the world, in CodeChef Starters 205.'],
+  },
+  {
+    cover: 'stage', year: '2025', short: 'The clubs',
+    title: 'Then I got a stage', sub: 'Four clubs, four very different jobs',
+    list: [
+      ['Ehsaas Dramatics Society', 'I act, and coordinate the stage plays.'],
+      ['ECE Society', 'Software Coordinator. We ran Tech-A-Thon for over 3,000 participants.'],
+      ['180 Degrees Consulting', 'Technical Consultant. I built the study resources module, used by over 500 students.'],
+      ['NSS', 'Joint Treasurer. I kept the accounts for our social events.'],
     ],
   },
   {
-    id: 'arcesium', nav: 'Internship', year: '2026', landmark: 'office',
-    local: ['हैदराबाद', 'హైదరాబాద్'], name: 'Hyderabad', foot: 'Arcesium, May to July 2026',
-    title: 'My first summer as an engineer',
-    text: ['I spent the summer at Arcesium as a software engineering intern, building Python tools that took over slow manual work. By the end I had 9 merge requests merged across 3 repositories.'],
-    photos: [{ caption: 'First day at Arcesium' }, { caption: 'The intern team' }],
-    work: [
-      { before: 'Hours', after: 'Minutes', text: 'to set up test data. One configurable engine replaced 3 hardcoded scripts.' },
-      { before: '20–30', after: '140+', text: 'fields covered by the data-masking pipeline, across 6 entity types.' },
-      { before: '30 minutes', after: 'Seconds', text: 'to move parser settings between environments, with one command.' },
-      { before: 'By hand', after: 'Automatic', text: 'sorting of API calls into reads and writes, straight from server logs.' },
-    ],
+    cover: 'hyderabad', year: '2026', short: 'Arcesium',
+    title: 'My first real engineering job', sub: 'Arcesium, Hyderabad, May to July',
+    read: ['I spent the summer as a software engineering intern, writing Python tools that took over slow manual work.', '81 commits and 9 merged requests, across 3 repositories. The details are just below.'],
   },
   {
-    id: 'now', nav: 'Now', year: '2027', landmark: 'signal',
-    local: ['अगला स्टेशन'], name: 'Next station', foot: 'Graduating in 2027',
-    title: 'The last stretch of college',
-    text: ['I am in my final year now, building backend systems and AI tools, and looking for the next place to get off.'],
-    photos: [{ caption: 'Final year' }],
+    cover: 'socket', year: '2027', short: 'Next',
+    title: 'This socket is free', sub: 'I graduate in 2027',
+    read: ['I am in my final year and looking for a team to plug into.', 'I like backend systems, data pipelines and AI tools that do something useful.'],
   },
 ];
 
-// `track` draws the project as a small railway diagram. A nested list means the
-// steps inside it run side by side.
+export const internship = [
+  ['hours', 'minutes', 'Setting up test data', 'One engine, driven by config files, replaced 3 hardcoded scripts. New asset classes need no code at all.'],
+  ['20–30 fields', '140+ fields', 'Masking private data', 'It pulls what it needs through APIs, covers 6 entity types, and gives the same record the same masked ID everywhere.'],
+  ['30 minutes', 'seconds', 'Moving parser settings', 'A manual job in the browser became one command that also runs in CI/CD.'],
+  ['by hand', 'automatic', 'Reading server logs', 'It reads Nginx logs straight from S3 and sorts every API call into a read or a write.'],
+];
+
 export const projects = [
   {
-    name: 'Skill Forge', kind: 'AI career preparation',
-    text: 'Compares your resume with the job you want, shows what is missing, and gives you a learning plan and interview questions to match.',
-    detail: 'Two analyses run in parallel in Go. A Postgres queue handles the slow jobs, and search by meaning and by keyword picks the questions.',
-    track: ['Resume', ['Role fit', 'Skill gap'], 'Roadmap', 'Interview prep'],
+    name: 'Skill Forge', art: 'forge',
+    text: 'Give it your resume and the job you want. It tells you what is missing, and how to learn it.',
+    detail: 'Two analyses run side by side in Go. A Postgres queue handles the slow work, and the interview questions are found by meaning as well as by keyword.',
     tech: 'Go, Next.js, TypeScript, PostgreSQL, Redis, Gemini',
     links: [{ label: 'Code', href: 'https://github.com/rajromil/SkillForge' }],
   },
   {
-    name: 'Learn-Ton', kind: 'Learning platform',
-    text: 'A place to buy and take courses, with progress saved for every lecture and a dashboard where teachers see students and earnings.',
-    detail: 'Paid lecture links never reach the public API. A signed Stripe webhook confirms each payment, then enrols the student.',
-    track: ['Checkout', 'Payment confirmed', 'Enrolled', 'First lecture'],
+    name: 'Learn-Ton', art: 'learn',
+    text: 'A place to buy courses, watch them, and pick up where you left off. Teachers get their own dashboard.',
+    detail: 'Paid lecture links never reach the public API. Stripe confirms the payment with a signed webhook, and only then is the student enrolled.',
     tech: 'React, Node.js, Express, MongoDB, Stripe, Clerk',
     links: [
-      { label: 'Open the site', href: 'https://lms-full-stack-psi-eight.vercel.app/' },
+      { label: 'Open it', href: 'https://lms-full-stack-psi-eight.vercel.app/' },
       { label: 'Code', href: 'https://github.com/rajromil/Learn-Ton' },
     ],
   },
   {
-    name: 'Crypto Coin Watch', kind: 'An earlier build',
-    text: 'Live cryptocurrency prices, trending coins and charts, using data from CoinGecko.',
+    name: 'Crypto Coin Watch', art: 'coins',
+    text: 'Live coin prices, what is trending, and a chart for each one. One of my earlier builds.',
     tech: 'React, Material UI, CoinGecko API',
     links: [
-      { label: 'Open the site', href: 'https://crypto-coinwatch.netlify.app/' },
+      { label: 'Open it', href: 'https://crypto-coinwatch.netlify.app/' },
       { label: 'Code', href: 'https://github.com/rajromil/Crypto_Coin_Watch' },
     ],
   },
 ];
 
-export const skills = [
-  ['Languages', 'Python, Java, C, C++, JavaScript, TypeScript, Go, SQL'],
-  ['Backend', 'Spring Boot, Node.js, Express, REST APIs, webhooks, JWT'],
-  ['Frontend', 'React, Next.js, HTML, CSS, Tailwind CSS'],
-  ['Data', 'PostgreSQL, MySQL, MongoDB, Redis'],
-  ['Infrastructure', 'Docker, Kubernetes, CI/CD, Amazon S3, Nginx'],
-  ['AI', 'RAG, multi-agent systems, embeddings, Gemini API'],
-];
-
-// Set `certificate` to an image path and the ticket opens it.
-// `missing` shows a "Certificate to add" label until then.
 export const achievements = [
-  { figure: '194', unit: 'global rank', name: 'CodeChef Starters 205', text: 'Rated 4 stars, with a best of 1833.' },
-  { figure: 'Semi-finalist', unit: 'national', name: 'Flipkart GRID 8.0', text: 'From a field of more than 165,730 participants.', missing: true },
-  { figure: '3,000', unit: 'selected', name: 'Amazon ML Summer School 2025', text: 'Chosen from over 60,000 applicants across India.', missing: true },
-  { figure: '1620', unit: 'best rating', name: 'Codeforces Expert', text: 'And 1678 at best on LeetCode.' },
-  { figure: '900+', unit: 'problems', name: 'Solved across four sites', text: 'LeetCode, Codeforces, CodeChef and GeeksforGeeks.' },
-  { figure: '2025', unit: 'contributor', name: 'GirlScript Summer of Code', text: 'Pull requests, issues and documentation for open source.', missing: true },
+  { figure: '194th', name: 'in the world, CodeChef Starters 205', text: '4 stars, best rating 1833' },
+  { figure: 'Semi-finals', name: 'Flipkart GRID 8.0, national', text: 'more than 165,730 took part' },
+  { figure: '3,000', name: 'picked for Amazon ML Summer School 2025', text: 'over 60,000 applied, and I got in' },
+  { figure: 'Expert', name: 'on Codeforces', text: 'best rating 1620, and 1678 on LeetCode' },
+  { figure: 'GSSoC', name: 'GirlScript Summer of Code 2025', text: 'pull requests, issues and docs for open source' },
 ];
 
 export const profiles = [
@@ -137,10 +110,16 @@ export const profiles = [
   { label: 'GeeksforGeeks', href: 'https://www.geeksforgeeks.org/user/romilraj/' },
 ];
 
-// Each hobby is one window of the coach. Add `src` for a photo.
-export const hobbies = [
-  { name: 'Theatre', text: 'Acting, and running things backstage.', scene: 'stage' },
-  { name: 'Contests', text: 'Competitive programming, for the fun of it.', scene: 'graph' },
-  { name: 'Hobby to add', missing: true },
-  { name: 'Hobby to add', missing: true },
+export const about = [
+  'I study electronics and communication, but most of what I build is software. My favourite kind of work is taking something slow and manual and making it quick.',
+  'Off the screen, I act. With Ehsaas, our dramatics society, I have played key roles, coordinated stage plays and run things backstage.',
+];
+
+export const skills = [
+  ['Languages', 'Python, Java, C, C++, JavaScript, TypeScript, Go, SQL'],
+  ['Backend', 'Spring Boot, Node.js, Express, REST APIs, webhooks'],
+  ['Frontend', 'React, Next.js, Tailwind CSS'],
+  ['Data', 'PostgreSQL, MySQL, MongoDB, Redis'],
+  ['Infrastructure', 'Docker, Kubernetes, CI/CD, Amazon S3, Nginx'],
+  ['AI', 'RAG, multi-agent systems, embeddings, Gemini API'],
 ];

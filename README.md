@@ -2,21 +2,21 @@
 
 A modern, responsive portfolio website built with React and JavaScript.
 
-The site tells Romil's story as a train journey: scrolling moves a train from school to BIT Mesra, the clubs, a summer at Arcesium and on to the next station, while the day goes from dawn to night.
+The site tells Romil's story as one circuit. Press the button on the 3D board, then follow the red wire through school, BIT Mesra, the clubs and a summer at Arcesium, down to projects, achievements and contact.
 
 ## Editing the content
 
-All text, links, photos and certificates are listed in `src/data/story.js`.
+All text and links are in `src/data/story.js`.
 
-- **Add a photo:** put it in `public/photos/` and set `src: 'photos/your-file.jpg'` on the matching entry.
-- **Add a certificate:** put the image in `public/photos/` and set `certificate: 'photos/your-file.jpg'` on the achievement.
-- The drawings are in `src/components/Art.jsx`, and the styles in `src/index.css`.
+- **Add a photo to a chapter:** put it in `public/photos/` and set `photo: 'photos/your-file.jpg'` on that chapter. It replaces the drawn cover.
+- **Add a certificate:** set `certificate: 'photos/your-file.jpg'` on the achievement.
+- The board is in `src/components/board3d.js`, the drawn covers in `src/components/Covers.jsx`, and the styles in `src/index.css`.
 
-If a stop does not fit the screen, or the visitor prefers reduced motion, the journey becomes an ordinary vertical page.
+Visitors who prefer reduced motion get a story row they can swipe, and browsers without WebGL get a still picture of the board.
 
 ## Built with
 
-React 18 and Vite, with plain CSS and hand-written SVG.
+React 18, Vite and three.js, with plain CSS and SVG.
 
 ## 📦 Installation
 
