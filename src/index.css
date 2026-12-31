@@ -1,7 +1,7 @@
 :root{color-scheme:light;--paper:#ebeae5;--ink:#161615;--soft:#5d5c57;--red:#d3202f;--gut:clamp(20px,6vw,92px);
   --serif:'Newsreader',Georgia,serif;--hand:'Nanum Pen Script','Segoe Print',cursive;--mono:'Share Tech Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px}
+html{scroll-padding-top:76px;scrollbar-gutter:stable}html.locked{overflow:hidden}
 body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.55 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure,pre{margin:0;padding:0;font-weight:300}ul{list-style:none}
 h1,h2{line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
@@ -29,6 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero h1{position:absolute;left:var(--gut);bottom:14svh;font-size:clamp(26px,2.7vw,42px);line-height:1.2;color:var(--soft);pointer-events:none}.hero h1 em{color:var(--ink);font-size:1.2em}
 .hero .how{position:absolute;left:var(--gut);top:17svh;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--soft)}
 .note{position:absolute;right:clamp(20px,6vw,110px);top:61svh;font-size:32px!important;rotate:-5deg;animation:pop .5s}.note svg{width:74px;margin:4px 0 0 -30px}.note path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.asked .note{color:var(--red);font-size:36px!important}.asked .note path{stroke:var(--red)}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 
 .story{position:relative}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -154,7 +155,7 @@ footer{position:relative;background:#141413;color:#f1f0ec;border-radius:32px 32p
   .top{grid-template-columns:1fr auto;height:58px}.top div{display:none}
   .hero .board{width:128vw;height:74vw;left:50%;top:46%;translate:-50% -50%}
   .hero .how{top:84px}.hero h1{bottom:96px;font-size:28px}.via{left:var(--mx);top:var(--my)}.lead{padding-right:30px}
-  .note{top:calc(46svh - 41vw);right:22px;font-size:28px!important}.note svg{width:50px;margin:4px 0 0 60px;rotate:-80deg}.note[data-on=true] svg{rotate:none;margin-top:0}
+  .note{top:calc(46svh - 41vw);right:22px;font-size:28px!important}.asked .note{font-size:32px!important}.note svg{width:50px;margin:4px 0 0 60px;rotate:-80deg}.note[data-on=true] svg{rotate:none;margin-top:0}
   h2{font-size:32px}
   .world{padding-top:clamp(118px,19.5svh,190px)}.chapter{width:84vw}.flip{aspect-ratio:1/1.02}
   .back{font-size:17px}.back p{font-size:clamp(19px,1.75vw,26px);line-height:1.35}.back dl{grid-template-columns:1fr;gap:7px;font-size:14.5px}
