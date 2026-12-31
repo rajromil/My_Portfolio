@@ -16,6 +16,8 @@ export const person = {
   ],
 };
 
+export const letter = { label: 'My internship letter', href: 'https://drive.google.com/file/d/1C_Y4SvzcJKABIvzHfL5zqHNwHnk8mH8R/view?usp=sharing' };
+
 // `cover` picks the drawing in src/components/Covers.jsx.
 export const chapters = [
   {
@@ -100,6 +102,7 @@ export const chapters = [
       { name: 'arcesium-gang', look: 'print', page: '#f2a51f', alt: 'Romil and the other interns in Arcesium T-shirts', note: 'same T-shirt, same table' },
     ],
     read: ['My first real engineering job: find the slow work people did by hand, and teach Python to do it.', '81 commits, 9 merged requests, 3 repositories, and one 30 minute job that now takes seconds. The details are just below.'],
+    link: letter,
   },
   {
     cover: 'socket', year: '2027', short: 'Next',

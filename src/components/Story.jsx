@@ -29,7 +29,7 @@ const Card = ({ c, i }) => {
         <div className="back" inert={!open}>
           {c.read?.map((t) => <p key={t}>{t}</p>)}
           {c.list && <dl>{c.list.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-          <button type="button" onClick={() => setOpen(false)}>Turn back</button>
+          <p className="ends"><button type="button" onClick={() => setOpen(false)}>Turn back</button>{c.link && <a href={c.link.href} target="_blank" rel="noopener noreferrer">{c.link.label}</a>}</p>
         </div>
       </div>
       {slides.length > 1 && (

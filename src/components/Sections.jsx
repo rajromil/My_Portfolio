@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { about, achievements, internship, person, profiles, projects, skills } from '../data/story';
+import { about, achievements, internship, letter, person, profiles, projects, skills } from '../data/story';
 import { ProjectArt } from './Covers';
 import Wire from './Wire';
 import { smooth } from './wire';
@@ -11,8 +11,9 @@ const Via = ({ x, y, mx = x, my = y }) => <i className="via" style={{ '--x': `${
 const Internship = () => (
   <section className="job" id="work">
     <Via x={75} y={0} mx={95} /><Via x={95} y={40} mx={98} my={18} /><Via x={96} y={75} mx={98} /><Via x={90} y={100} mx={96} />
-    <h2>Three months at <em>Arcesium</em></h2>
-    <p className="lead">Hyderabad, summer 2026. Mostly, I made slow things quick.</p>
+    <h2>One summer at <em>Arcesium</em></h2>
+    <p className="lead">Hyderabad, 18 May to 10 July 2026. Mostly, I made slow things quick.</p>
+    <p className="proof">My project was the Production-Inferred Data Enrichment and Simulation Platform. <Out {...letter} /></p>
     <ul>
       {internship.map(([was, is, name, text]) => (
         <li key={name}><p className="change"><s>{was}</s><strong>{is}</strong></p><div><h3>{name}</h3><p>{text}</p></div></li>
