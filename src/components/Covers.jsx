@@ -52,7 +52,7 @@ const Nss = () => (
 const Dc180 = () => (
   <div className="cover dc">
     <svg viewBox="-100 -100 200 200" aria-hidden="true">{Array.from({ length: 72 }, (_, i) => <path key={i} transform={`rotate(${i * 5})`} d={`M0 -96V${i % 6 ? -90 : -82}`} />)}</svg>
-    <div className="dial"><b>180°</b></div><i>same thing, other way up</i><img src="180degrees-logo.jpg" alt="" />
+    <div className="dial"><b><span>180°</span></b></div><i>same thing, other way up</i><img src="180degrees-logo.jpg" alt="" />
   </div>
 );
 

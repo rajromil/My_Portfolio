@@ -9,7 +9,6 @@ The site tells Romil's story as one circuit. Press the button on the 3D board, t
 All text and links are in `src/data/story.js`.
 
 - **Add photos to a chapter:** put `name.webp` in `public/photos/` and a 96px copy in `public/photos/small/`, then add `{ name: 'name', alt: '...', note: '...' }` to that chapter's `photos`. The looks are listed in `src/components/Photo.jsx`.
-- **Add to the photo line:** add a `caption` and `src` to `shots`.
 - **Add a certificate:** set `certificate: 'photos/your-file.jpg'` on the achievement.
 - The board is in `src/components/board3d.js`, the drawn covers in `src/components/Covers.jsx`, and the styles in `src/index.css`.
 

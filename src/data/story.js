@@ -25,7 +25,7 @@ export const chapters = [
       { name: 'carmel-band', look: 'print', page: '#2f4a41', alt: 'Romil’s school squad in red berets and sashes', note: 'berets and sashes' },
       { name: 'carmel-school', alt: 'Carmel Convent School', note: 'where it started' },
     ],
-    read: ['I finished Class 10 at Carmel Convent School with 93.4% in the ICSE boards.', 'This is as far back as the wire goes.'],
+    read: ['Carmel Convent School. A blazer, a sash and a red beret, all of them expected to be straight.', 'I finished Class 10 in 2020 with 93.4% in the ICSE boards. No circuits yet. Just the first switch.'],
   },
   {
     cover: 'exam', artFirst: true, year: '2022', short: 'Class 12',
@@ -33,12 +33,12 @@ export const chapters = [
     photos: [
       { name: 'subhash', alt: 'Subhash Public School', note: 'my Class 12 address', at: '0 50%' },
     ],
-    read: ['Science at Subhash Public School, 90.4% in the CBSE boards.', 'One more exam stood between me and college.'],
+    read: ['Science at Subhash Public School, where the answer was often one of four circles.', 'I scored 90.4% in the CBSE boards. Then came a question with no options printed under it: what next?'],
   },
   {
     cover: 'gate', year: 'JEE', short: 'Qualified',
     title: 'One more gate to pass', sub: 'Qualified JEE, got into BIT Mesra',
-    read: ['After Class 12 I took the JEE, and I qualified.', 'That is how I got into BIT Mesra.'],
+    read: ['An AND gate is strict. One input is never enough. Both have to be on.', 'Class 12 was my first input and JEE was the second. I qualified, and the light that came on said BIT Mesra.'],
   },
   {
     cover: 'postcard', year: '2023', short: 'BIT Mesra',
@@ -48,22 +48,23 @@ export const chapters = [
       { name: 'mesra-me', alt: 'Romil in front of the main building of BIT Mesra', note: 'that is me, very happy', at: '50% 12%' },
       { name: 'mesra-front', alt: 'BIT Mesra seen from the front', at: '50% 40%' },
     ],
-    read: ['I joined Birla Institute of Technology, Mesra in 2023 for a B.Tech in electronics and communication.', 'My CGPA is 8.9, and I graduate in 2027.'],
+    read: ['In 2023 I joined BIT Mesra for a B.Tech in electronics and communication. The postcard is the short version.', 'The longer one has a CGPA of 8.9, four clubs, one flight to Hyderabad, and a last page in 2027.'],
   },
   {
     cover: 'ticks', year: '900+', short: 'problems',
     title: 'I stayed for the green ticks', sub: 'LeetCode, Codeforces, CodeChef, GeeksforGeeks',
-    read: ['I have solved more than 900 programming problems so far, across four sites.', 'My best contest so far put me 194th in the world, in CodeChef Starters 205.'],
+    read: ['Every square is a problem I solved: more than 900, across four sites. A green square only shows the attempt that worked.', 'My best contest so far put me 194th in the world, in CodeChef Starters 205.'],
   },
   {
-    cover: 'stage', artFirst: true, year: 'Ehsaas', short: 'Dramatics',
+    cover: 'stage', artFirst: true, year: 'Ehsaas', short: 'Drama',
     title: 'Then I got a stage', sub: 'Ehsaas Dramatics Society, coordinator and actor',
     photos: [
       { name: 'stage-duo', look: 'curtain', alt: 'Romil and another actor in a scene on stage', at: '50% 22%' },
       { name: 'stage-abhinay', look: 'curtain', alt: 'Romil on stage under the word abhinay, Hindi for acting', at: '50% 6%' },
       { name: 'stage-floor', look: 'curtain', alt: 'Romil acting on the floor of the stage', at: '50% 70%' },
+      { name: 'trophy', look: 'print', page: '#5d0f1c', alt: 'Romil kissing a tall golden trophy', note: 'hello, trophy' },
     ],
-    read: ['I act in key roles and coordinate our stage plays.', 'That means leading productions, running rehearsals and managing everything backstage.'],
+    read: ['On a stage, nothing compiles. Either the audience believes you, or it does not.', 'With Ehsaas I act in key roles. I also coordinate: the productions, the rehearsals, and everything backstage that the audience never sees.'],
   },
   {
     cover: 'nss', artFirst: true, year: 'NSS', short: 'Treasurer',
@@ -72,12 +73,12 @@ export const chapters = [
       { name: 'nss-jubilee', look: 'print', page: '#17365f', alt: 'NSS volunteers at the Platinum Jubilee of BIT Mesra', note: 'Platinum Jubilee crew' },
       { name: 'nss-steps', look: 'print', page: '#a8322b', alt: 'The NSS team on the steps of BIT Mesra', note: 'everybody, say NSS' },
     ],
-    read: ['I managed the money for our social events.', 'I also volunteered at the Jubilee Celebration, where the President of India was chief guest.'],
+    read: ['Behind every good event there is a budget. As Joint Treasurer, I was the one looking after it.', 'I also volunteered at the institute’s Platinum Jubilee, where the President of India was chief guest.'],
   },
   {
-    cover: 'dc180', year: '180DC', short: 'Consulting',
+    cover: 'dc180', year: '180DC', short: 'Tech',
     title: 'A different angle', sub: '180 Degrees Consulting, Technical Consultant',
-    read: ['I built the study resources module of the website with React, Node.js and Express.', 'It gives more than 500 students their material at any hour.'],
+    read: ['People hear consulting and think of slides. My part was code.', 'I built the study resources module of the website with React, Node.js and Express. More than 500 students can open their material at any hour, even the night before an exam.'],
   },
   {
     cover: 'scope', artFirst: true, year: 'ECE', short: 'Tech-A-Thon',
@@ -87,7 +88,7 @@ export const chapters = [
       { name: 'ece-code', alt: 'Romil helping a student with code', note: 'have you tried a semicolon?', at: '50% 30%' },
       { name: 'ece-help', alt: 'Romil helping a student at a laptop', note: 'okay, run it now', at: '50% 30%' },
     ],
-    read: ['We ran coding events and quizzes for Tech-A-Thon, with more than 3,000 participants.', 'I also helped run contests and programming workshops for juniors.'],
+    read: ['I study electronics, so I joined the electronics society. They put me in charge of software.', 'For Tech-A-Thon we ran coding events and quizzes with more than 3,000 participants. I also helped run contests and programming workshops for juniors.'],
   },
   {
     // The plane that flies in before this card.
@@ -98,22 +99,13 @@ export const chapters = [
       { name: 'arcesium-me', alt: 'Romil at the Arcesium office in Hyderabad', at: '50% 7%' },
       { name: 'arcesium-gang', look: 'print', page: '#f2a51f', alt: 'Romil and the other interns in Arcesium T-shirts', note: 'same T-shirt, same table' },
     ],
-    read: ['I spent the summer as a software engineering intern, writing Python tools that took over slow manual work.', '81 commits and 9 merged requests, across 3 repositories. The details are just below.'],
+    read: ['My first real engineering job: find the slow work people did by hand, and teach Python to do it.', '81 commits, 9 merged requests, 3 repositories, and one 30 minute job that now takes seconds. The details are just below.'],
   },
   {
     cover: 'socket', year: '2027', short: 'Next',
     title: 'This socket is free', sub: 'I graduate in 2027',
-    read: ['I am in my final year and looking for a team to plug into.', 'I like backend systems, data pipelines and AI tools that do something useful.'],
+    read: ['The wire has been through a school, a stage and an office. This socket is empty on purpose.', 'I graduate in 2027 and I am looking for a team to plug into. Backend systems, data pipelines and useful AI tools are my kind of work.'],
   },
-];
-
-// The photo line. It shows once it has three photos.
-export const shots = [
-  { caption: 'me and the trophy', src: 'photos/trophy.webp' },
-  { caption: 'boat, hill, no laptop', src: 'photos/boat-look.webp' },
-  { caption: 'posing under palms', src: 'photos/campus-palms.webp' },
-  { caption: 'still on that boat', src: 'photos/boat-hill.webp' },
-  { caption: 'one good evening', src: 'photos/evening.webp' },
 ];
 
 export const internship = [
@@ -168,8 +160,8 @@ export const profiles = [
 ];
 
 export const about = [
-  'I study electronics and communication, but most of what I build is software. My favourite kind of work is taking something slow and manual and making it quick.',
-  'Off the screen, I act. With Ehsaas, our dramatics society, I have played key roles, coordinated stage plays and run things backstage.',
+  'I study electronics, but most of what I build is software. Show me something slow that people still do by hand, and I will want to fix it.',
+  'Off the screen, I act. With Ehsaas, our dramatics society, I have played key roles, coordinated stage plays and run things backstage. It turns out a rehearsal and a code review have a lot in common.',
 ];
 
 export const skills = [
