@@ -2,21 +2,21 @@
 
 A modern, responsive portfolio website built with React and JavaScript.
 
-## 🚀 Features
+The site tells Romil's story as a train journey: scrolling moves a train from school to BIT Mesra, the clubs, a summer at Arcesium and on to the next station, while the day goes from dawn to night.
 
-- **Modern Design**: Clean and professional UI with smooth animations
-- **Responsive**: Fully responsive design that works on all devices
-- **Interactive**: Engaging user interface with interactive components
-- **Fast**: Built with Vite for optimal performance
-- **Component-Based**: Modular React components for maintainability
+## Editing the content
 
-## 🛠️ Technologies Used
+All text, links, photos and certificates are listed in `src/data/story.js`.
 
-- **Frontend**: React 18, JavaScript ES6+
-- **Styling**: Tailwind CSS, shadcn/ui components
-- **Build Tool**: Vite
-- **Icons**: Lucide React
-- **Animations**: CSS3 animations and transitions
+- **Add a photo:** put it in `public/photos/` and set `src: 'photos/your-file.jpg'` on the matching entry.
+- **Add a certificate:** put the image in `public/photos/` and set `certificate: 'photos/your-file.jpg'` on the achievement.
+- The drawings are in `src/components/Art.jsx`, and the styles in `src/index.css`.
+
+If a stop does not fit the screen, or the visitor prefers reduced motion, the journey becomes an ordinary vertical page.
+
+## Built with
+
+React 18 and Vite, with plain CSS and hand-written SVG.
 
 ## 📦 Installation
 
@@ -47,9 +47,9 @@ npm run build
 ## 👨‍💻 Author
 
 **Romil Raj**
-- Full Stack Developer
-- [Your Email](rajromilk23@gmail.com)
-- [Your LinkedIn](https://www.linkedin.com/in/romil-raj-80983728a/)
-- [Your GitHub](https://github.com/rajromil)
+- Software engineer
+- [Email](mailto:romilraj1104@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/romil-raj-80983728a/)
+- [GitHub](https://github.com/rajromil)
 
 ---

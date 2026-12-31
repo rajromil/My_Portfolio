@@ -1,23 +1,22 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { person } from './data/story';
+import Journey from './components/Journey';
+import { Achievements, Contact, Hobbies, Work } from './components/Sections';
+import NotFound from './pages/NotFound';
 
-const queryClient = new QueryClient();
+const known = import.meta.env.MODE === 'preview' || ['/', '/index.html'].includes(window.location.pathname);
 
-const App = () => {
+export default function App() {
+  if (!known) return <NotFound />;
   return (
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </QueryClientProvider>
+    <>
+      <nav className="top" aria-label="Main">
+        <a className="me" href="#journey">{person.name}</a>
+        <a href="#work">Work</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <main><Journey /><Work /><Achievements /><Hobbies /></main>
+      <Contact />
+    </>
   );
-};
-
-export default App;
-
+}
