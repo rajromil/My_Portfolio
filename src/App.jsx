@@ -4,7 +4,6 @@ import Hero from './components/Hero';
 import Story from './components/Story';
 import Sections from './components/Sections';
 import { sound } from './components/jet';
-import { voice } from './components/voice';
 import NotFound from './pages/NotFound';
 
 const known = import.meta.env.MODE === 'preview' || ['/', '/index.html'].includes(window.location.pathname);
@@ -41,13 +40,6 @@ function Site() {
   const toggle = () => { if (heard) sound.stop(); else sound.start(); keep(heard); setHeard(!heard); };
 
   const c = chapters[chapter];
-  const telling = heard && place === 'story' ? c?.cover : undefined;
-  useEffect(() => {
-    const say = () => voice.at(document.hidden ? undefined : telling);
-    say();
-    document.addEventListener('visibilitychange', say);
-    return () => { document.removeEventListener('visibilitychange', say); voice.stop(); };
-  }, [telling]);
   const reading = { home: on ? 'POWER ON' : 'NO SIGNAL', story: c ? `${c.year} ${c.short}` : 'IXR > HYD', work: '2026 Arcesium', projects: '3 builds', wins: '194th', about: 'Romil Raj', contact: 'READY' }[place];
   return (
     <>
@@ -57,7 +49,7 @@ function Site() {
         <a className="talk" href="#contact">Say hello</a>
       </nav>
       <main><Hero on={on} setOn={setOn} /><Story onChapter={onChapter} /><Sections /></main>
-      <div className={`meter${place === 'home' ? ' off' : ''}`}><output aria-live="off">{reading}</output>{place === 'story' && <button type="button" className={`sound${!c && !heard ? ' call' : ''}`} aria-pressed={heard} aria-label="Sound" title={heard ? 'Sound is on' : 'Sound is off'} onClick={toggle}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z" /><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d={heard ? 'M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13' : 'M17 9.5l5 5M22 9.5l-5 5'} /></svg></button>}<button type="button" onClick={() => { voice.again(); window.scrollTo({ top: 0 }); setTimeout(() => setOn(false), 60); }}>Reset</button></div>
+      <div className={`meter${place === 'home' ? ' off' : ''}`}><output aria-live="off">{reading}</output>{place === 'story' && <button type="button" className={`sound${!c && !heard ? ' call' : ''}`} aria-pressed={heard} aria-label="Sound" title={heard ? 'Sound is on' : 'Sound is off'} onClick={toggle}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z" /><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d={heard ? 'M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13' : 'M17 9.5l5 5M22 9.5l-5 5'} /></svg></button>}<button type="button" onClick={() => { window.scrollTo({ top: 0 }); setTimeout(() => setOn(false), 60); }}>Reset</button></div>
     </>
   );
 }
