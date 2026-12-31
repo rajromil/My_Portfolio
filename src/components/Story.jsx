@@ -76,8 +76,7 @@ export default function Story({ onChapter }) {
       if (!reduced()) sound.fly(clamp(flown));
       const top = el.getBoundingClientRect().top;
       if (top < window.innerHeight * 0.5 && top + el.offsetHeight > window.innerHeight * 0.44) {
-        // The first card starts at the left, so the point to compare with starts there too.
-        const middle = window.innerWidth * (0.5 - 0.3 * clamp(1 - (swipe ? pin.scrollLeft : shown) / 400));
+        const middle = window.innerWidth * 0.5;
         const d = cards.map((c) => { const r = c.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - middle); });
         onChapter(flown > 0 && flown < 1 ? -1 : d.indexOf(Math.min(...d)));
       }

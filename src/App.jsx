@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { chapters, person } from './data/story';
-import Buddy from './components/Buddy';
 import Hero from './components/Hero';
 import Story from './components/Story';
 import Sections from './components/Sections';
@@ -50,7 +49,6 @@ function Site() {
         <a className="talk" href="#contact">Say hello</a>
       </nav>
       <main><Hero on={on} setOn={setOn} /><Story onChapter={onChapter} /><Sections /></main>
-      <Buddy spot={place === 'story' ? c?.cover : place} />
       <div className={`meter${place === 'home' ? ' off' : ''}`}><output aria-live="off">{reading}</output>{place === 'story' && <button type="button" className={`sound${!c && !heard ? ' call' : ''}`} aria-pressed={heard} aria-label="Sound" title={heard ? 'Sound is on' : 'Sound is off'} onClick={toggle}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z" /><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d={heard ? 'M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13' : 'M17 9.5l5 5M22 9.5l-5 5'} /></svg></button>}<button type="button" onClick={() => { window.scrollTo({ top: 0 }); setTimeout(() => setOn(false), 60); }}>Reset</button></div>
     </>
   );
