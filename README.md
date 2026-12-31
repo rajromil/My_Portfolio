@@ -2,21 +2,21 @@
 
 A modern, responsive portfolio website built with React and JavaScript.
 
-## 🚀 Features
+The site tells Romil's story as one circuit. Press the button on the 3D board, then follow the red wire through school, BIT Mesra, the clubs and a summer at Arcesium, down to projects, achievements and contact.
 
-- **Modern Design**: Clean and professional UI with smooth animations
-- **Responsive**: Fully responsive design that works on all devices
-- **Interactive**: Engaging user interface with interactive components
-- **Fast**: Built with Vite for optimal performance
-- **Component-Based**: Modular React components for maintainability
+## Editing the content
 
-## 🛠️ Technologies Used
+All text and links are in `src/data/story.js`.
 
-- **Frontend**: React 18, JavaScript ES6+
-- **Styling**: Tailwind CSS, shadcn/ui components
-- **Build Tool**: Vite
-- **Icons**: Lucide React
-- **Animations**: CSS3 animations and transitions
+- **Add photos to a chapter:** put `name.webp` in `public/photos/` and a 96px copy in `public/photos/small/`, then add `{ name: 'name', alt: '...', note: '...' }` to that chapter's `photos`. The looks are listed in `src/components/Photo.jsx`.
+- **Add a certificate:** set `certificate: 'https://...'` on the achievement, to a link anyone can open.
+- The board is in `src/components/board3d.js`, the drawn covers in `src/components/Covers.jsx`, and the styles in `src/index.css`.
+
+Visitors who prefer reduced motion get a story row they can swipe, and browsers without WebGL get a still picture of the board.
+
+## Built with
+
+React 18, Vite and three.js, with plain CSS and SVG.
 
 ## 📦 Installation
 
@@ -47,9 +47,9 @@ npm run build
 ## 👨‍💻 Author
 
 **Romil Raj**
-- Full Stack Developer
-- [Your Email](rajromilk23@gmail.com)
-- [Your LinkedIn](https://www.linkedin.com/in/romil-raj-80983728a/)
-- [Your GitHub](https://github.com/rajromil)
+- Software engineer
+- [Email](mailto:romilraj1104@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/romil-raj-80983728a/)
+- [GitHub](https://github.com/rajromil)
 
 ---
