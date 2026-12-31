@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { chapters } from '../data/story';
 import Cover from './Covers';
+import Flight from './Flight';
 import Wire from './Wire';
 import { clamp, reduced, smooth, wireExit } from './wire';
 
@@ -27,13 +28,15 @@ const Card = ({ c, i }) => {
 
 export default function Story({ onChapter }) {
   const root = useRef(null);
-  const [wire, setWire] = useState({ d: '', w: 0, h: 0 });
+  const flyer = useRef(null);
+  const [wire, setWire] = useState({ before: '', after: '', w: 0, h: 0 });
 
   useEffect(() => {
     const el = root.current;
     const pin = el.querySelector('.pin');
     const world = el.querySelector('.world');
     const cards = [...el.querySelectorAll('.chapter')];
+    const trip = el.querySelector('.flight');
     let travel = 0;
     let shown = null;
     let frame = 0;
@@ -49,11 +52,16 @@ export default function Story({ onChapter }) {
       world.style.transform = swipe ? '' : `translate3d(${-shown}px,0,0)`;
       frame = shown === to ? 0 : requestAnimationFrame(step);
       if (!frame) last = NaN;
+      // The plane stays near the middle of the screen while the land moves under it.
+      const from = trip.offsetLeft + trip.offsetWidth * 0.1;
+      const middleX = (swipe ? pin.scrollLeft : shown) + pin.clientWidth * 0.5;
+      const flown = (middleX - from) / (trip.offsetWidth * 0.8);
+      flyer.current?.(reduced() ? 0.5 : clamp(flown));
       const top = el.getBoundingClientRect().top;
       if (top < window.innerHeight * 0.5 && top + el.offsetHeight > window.innerHeight * 0.44) {
         const middle = window.innerWidth * 0.5;
         const d = cards.map((c) => { const r = c.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - middle); });
-        onChapter(d.indexOf(Math.min(...d)));
+        onChapter(flown > 0 && flown < 1 ? -1 : d.indexOf(Math.min(...d)));
       }
     };
     const wake = () => { frame ||= requestAnimationFrame(step); };
@@ -71,13 +79,19 @@ export default function Story({ onChapter }) {
       const high = top - 26;
       const gap = (i) => (x[i] + x[i + 1]) / 2;
       const mid = (low + high) / 2;
-      const pts = [[w * wireExit(w), -1], [gap(0), mid]];
-      for (let i = 1; i < x.length; i++) {
-        pts.push([x[i], i % 2 ? low : high]);
-        if (i < x.length - 1) pts.push([gap(i), mid]);
+      // It stops at the runway and starts again where the plane lands.
+      const land = cards.findIndex((c) => c.offsetLeft > trip.offsetLeft);
+      const ground = trip.offsetTop + trip.offsetHeight;
+      const before = [[w * wireExit(w), -1], [gap(0), mid]];
+      for (let i = 1; i < land; i++) {
+        before.push([x[i], i % 2 ? low : high]);
+        if (i < land - 1) before.push([gap(i), mid]);
       }
-      pts.push([world.scrollWidth - w * (w <= 820 ? 0.05 : 0.25), h + 1]);
-      setWire({ w: world.scrollWidth, h, d: smooth(pts) });
+      before.push([trip.offsetLeft - 6, top + 70], [trip.offsetLeft + trip.offsetWidth * 0.035, ground + 4]);
+      const after = [[trip.offsetLeft + trip.offsetWidth * 0.965, ground + 8], [x[land] - 40, low]];
+      for (let i = land; i < x.length - 1; i++) after.push([gap(i), mid], [x[i + 1], low]);
+      after.push([world.scrollWidth - w * (w <= 820 ? 0.05 : 0.25), h + 1]);
+      setWire({ w: world.scrollWidth, h, before: smooth(before), after: smooth(after) });
       wake();
     };
     const focus = (e) => {
@@ -92,6 +106,7 @@ export default function Story({ onChapter }) {
     const ro = new ResizeObserver(size);
     ro.observe(pin);
     ro.observe(cards[0]);
+    ro.observe(trip);
     window.addEventListener('scroll', wake, { passive: true });
     pin.addEventListener('scroll', wake, { passive: true });
     pin.addEventListener('focusin', focus);
@@ -103,12 +118,18 @@ export default function Story({ onChapter }) {
     const r = el.getBoundingClientRect();
     return (window.innerHeight * 0.7 - r.top) / (r.height + window.innerHeight * 0.1);
   }, []);
+  // The spark runs along the first wire, waits out the flight, then runs along the second.
+  const leaving = useCallback(() => progress() / 0.66, [progress]);
+  const landed = useCallback(() => (progress() - 0.8) / 0.2, [progress]);
 
   return (
     <section className="story" id="story" ref={root}>
       <div className="pin">
         <h2>How I got <em>wired</em></h2>
-        <div className="world"><Wire d={wire.d} width={wire.w} height={wire.h} progress={progress} />{chapters.map((c, i) => <Card key={c.cover} c={c} i={i} />)}</div>
+        <div className="world">
+          <Wire d={wire.before} width={wire.w} height={wire.h} progress={leaving} /><Wire d={wire.after} width={wire.w} height={wire.h} progress={landed} />
+          {chapters.map((c, i) => <Fragment key={c.cover}>{c.flight && <Flight {...c.flight} flyer={flyer} />}<Card c={c} i={i} /></Fragment>)}
+        </div>
       </div>
     </section>
   );

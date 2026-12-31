@@ -59,6 +59,8 @@ export const chapters = [
     read: ['We ran coding events and quizzes for Tech-A-Thon, with more than 3,000 participants.', 'I also helped run contests and programming workshops for juniors.'],
   },
   {
+    // The plane that flies in before this card.
+    flight: { from: { code: 'IXR', city: 'Ranchi' }, to: { code: 'HYD', city: 'Hyderabad' }, note: 'off to my internship!' },
     cover: 'hyderabad', year: '2026', short: 'Arcesium',
     title: 'My first real engineering job', sub: 'Arcesium, Hyderabad, May to July',
     read: ['I spent the summer as a software engineering intern, writing Python tools that took over slow manual work.', '81 commits and 9 merged requests, across 3 repositories. The details are just below.'],

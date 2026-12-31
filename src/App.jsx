@@ -23,7 +23,7 @@ function Site() {
   }, []);
 
   const c = chapters[chapter];
-  const reading = { home: on ? 'POWER ON' : 'NO SIGNAL', story: `${c.year} ${c.short}`, work: '2026 Arcesium', projects: '3 builds', wins: '194th', about: 'Romil Raj', contact: 'READY' }[place];
+  const reading = { home: on ? 'POWER ON' : 'NO SIGNAL', story: c ? `${c.year} ${c.short}` : 'IXR > HYD', work: '2026 Arcesium', projects: '3 builds', wins: '194th', about: 'Romil Raj', contact: 'READY' }[place];
   return (
     <>
       <nav className="top" aria-label="Main">
