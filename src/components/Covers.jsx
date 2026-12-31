@@ -1,5 +1,6 @@
 import Chalkboard from './Chalkboard';
 import ExamPaper from './ExamPaper';
+import Gate from './Gate';
 
 // Drawn covers for chapters that have no photo yet.
 const seeded = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -67,7 +68,7 @@ const Socket = () => (
   </div>
 );
 
-const covers = { chalk: Chalkboard, exam: ExamPaper, postcard: Postcard, scope: Scope, ticks: Ticks, stage: Stage, nss: Nss, dc180: Dc180, hyderabad: Hyderabad, socket: Socket };
+const covers = { chalk: Chalkboard, exam: ExamPaper, gate: Gate, postcard: Postcard, scope: Scope, ticks: Ticks, stage: Stage, nss: Nss, dc180: Dc180, hyderabad: Hyderabad, socket: Socket };
 export default function Cover({ kind }) {
   const Art = covers[kind];
   return <Art />;

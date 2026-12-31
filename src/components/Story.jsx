@@ -86,7 +86,7 @@ export default function Story({ onChapter }) {
       const ground = trip.offsetTop + trip.offsetHeight;
       const before = [[w * wireExit(w), -1], [gap(0), mid]];
       for (let i = 1; i < land; i++) {
-        before.push([x[i], i % 2 ? low : high]);
+        before.push([x[i], i % 2 ? low : high + (i === land - 1 ? 18 : 0)]);
         if (i < land - 1) before.push([gap(i), mid]);
       }
       before.push([trip.offsetLeft - 6, top + 70], [trip.offsetLeft + trip.offsetWidth * 0.035, ground + 4]);

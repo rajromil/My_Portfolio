@@ -26,7 +26,12 @@ export const chapters = [
   {
     cover: 'exam', artFirst: true, year: '2022', short: 'Class 12',
     title: 'Darken one circle only', sub: 'Class 12, Subhash Public School',
-    read: ['Science at Subhash Public School, 90.4% in the CBSE boards.', 'After that came the entrance exams, and after those came BIT Mesra.'],
+    read: ['Science at Subhash Public School, 90.4% in the CBSE boards.', 'One more exam stood between me and college.'],
+  },
+  {
+    cover: 'gate', artFirst: true, year: 'JEE', short: 'Qualified',
+    title: 'One more gate to pass', sub: 'Qualified JEE, got into BIT Mesra',
+    read: ['After Class 12 I took the JEE, and I qualified.', 'That is how I got into BIT Mesra.'],
   },
   {
     cover: 'postcard', year: '2023', short: 'BIT Mesra',
