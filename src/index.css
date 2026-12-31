@@ -120,6 +120,9 @@ footer{position:relative;background:#141413;color:#f1f0ec;border-radius:32px 32p
 .meter{transition:opacity .4s,transform .4s,visibility .4s;position:fixed;z-index:15;left:50%;bottom:14px;translate:-50%;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:13px;background:linear-gradient(#4b4c4e,#2b2c2e);box-shadow:inset 0 1px 0 #fff4,0 10px 24px -8px #0008}
 .meter output{width:min(270px,58vw);height:42px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;border-radius:5px;background:linear-gradient(#aebd9f,#bccab0);box-shadow:inset 0 2px 5px #0006;color:#1d261a;font:22px/1 var(--mono);white-space:nowrap;overflow:hidden}
 .meter button{height:42px;padding:0 15px;border:0;border-radius:8px;background:linear-gradient(#e23242,#b31625);color:#fff;font-size:15px;font-weight:600;box-shadow:0 3px 0 #6f0c16}.meter button:active{translate:0 2px;box-shadow:0 1px 0 #6f0c16}
+.meter .sound{padding:0 10px;background:linear-gradient(#6a6c6f,#45474a);box-shadow:0 3px 0 #1c1d1e}.meter .sound svg{display:block;width:23px}.meter .sound.call{animation:call 1.4s ease-out infinite}
+@keyframes call{from{outline:2px solid #fff;outline-offset:0}to{outline:2px solid #fff0;outline-offset:12px}}
+@media(prefers-reduced-motion:reduce){.meter .sound.call{animation:none}}
 .lost{min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center}.lost h1{font-size:clamp(44px,8vw,100px)}
 
 @media(max-width:820px){
@@ -133,6 +136,7 @@ footer{position:relative;background:#141413;color:#f1f0ec;border-radius:32px 32p
   .job li,.wins li{grid-template-columns:minmax(0,1fr)}.job ul,.wins ul,.about>div{padding-right:22px}
   .builds article{grid-template-columns:minmax(0,1fr);top:calc(70px + var(--i)*10px)}.picture{min-height:0;height:210px}.art{height:210px}
   .rest .about{grid-template-columns:minmax(0,1fr)}.about figure{max-width:280px}.about dl div{grid-template-columns:minmax(0,1fr);gap:0}
+  .meter{gap:9px}.meter output{font-size:19px}.meter:has(.sound) output{width:min(270px,48vw)}
   .flight{width:255vw;height:calc(84vw/1.02 + 10px)}.flight .place{width:200px}.flight .hand{font-size:29px}
   .edge{stroke-width:11}.core{stroke-width:8}.cast{stroke-width:11}
 }

@@ -3,6 +3,7 @@ import { chapters } from '../data/story';
 import Cover from './Covers';
 import Flight from './Flight';
 import Wire from './Wire';
+import { sound } from './jet';
 import { clamp, reduced, smooth, wireExit } from './wire';
 
 const Card = ({ c, i }) => {
@@ -57,6 +58,7 @@ export default function Story({ onChapter }) {
       const middleX = (swipe ? pin.scrollLeft : shown) + pin.clientWidth * 0.5;
       const flown = (middleX - from) / (trip.offsetWidth * 0.8);
       flyer.current?.(reduced() ? 0.5 : clamp(flown));
+      if (!reduced()) sound.fly(clamp(flown));
       const top = el.getBoundingClientRect().top;
       if (top < window.innerHeight * 0.5 && top + el.offsetHeight > window.innerHeight * 0.44) {
         const middle = window.innerWidth * 0.5;

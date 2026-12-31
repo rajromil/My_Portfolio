@@ -34,7 +34,7 @@ export const chapters = [
     read: ['I joined Birla Institute of Technology, Mesra in 2023 for a B.Tech in electronics and communication.', 'My CGPA is 8.9, and I graduate in 2027.'],
   },
   {
-    cover: 'ticks', year: '900+', short: 'Problems solved',
+    cover: 'ticks', year: '900+', short: 'problems',
     title: 'I stayed for the green ticks', sub: 'LeetCode, Codeforces, CodeChef, GeeksforGeeks',
     read: ['I have solved more than 900 programming problems so far, across four sites.', 'My best contest so far put me 194th in the world, in CodeChef Starters 205.'],
   },
