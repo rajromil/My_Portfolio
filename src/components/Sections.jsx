@@ -61,7 +61,7 @@ const About = () => (
     <Via x={34} y={9} mx={55} my={5} /><Via x={22} y={35} mx={60} my={20} /><Via x={24} y={72} mx={98} my={40} /><Via x={26} y={86} mx={97} my={84} />
     <figure><img src={person.photo} alt="Romil in sunglasses and a maroon shirt, arms crossed, smiling on campus" /><figcaption className="hand">me, not debugging</figcaption></figure>
     <div>
-      <h2>Mostly circuits, <em>some drama</em></h2>
+      <h2>Mostly software, <em>some drama</em></h2>
       {about.map((t) => <p key={t}>{t}</p>)}
       <h3>Parts list</h3>
       <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -77,6 +77,7 @@ const Contact = () => {
       <Via x={50} y={0} />
       <span className="jack" aria-hidden="true" />
       <h2>That’s the wire so far.<br /><em>Plug me in?</em></h2>
+      <p className="open-to">I’m looking for software developer roles, and for work where I can explore AI and its research.</p>
       <a className="email" href={`mailto:${person.email}`}>{person.email}</a>
       <p className="links"><button type="button" onClick={copy}>Copy address</button>{person.links.map((l) => <Out key={l.label} {...l} />)}</p>
       <p className="hand" role="status">{note}</p>

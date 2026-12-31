@@ -55,7 +55,7 @@ export default function Hero({ on, setOn }) {
       <button type="button" className={`board${ready ? ' live' : ''}`} aria-pressed={on} aria-label="Power button on the circuit board" onClick={() => setOn(!on)}>
         <img src={on ? 'board-on.webp' : 'board-off.webp'} alt="" /><canvas ref={canvas} aria-hidden="true" />
       </button>
-      <h1>I’m <em>Romil.</em><br />I study circuits,<br />and I build software.</h1>
+      <h1>I’m <em>Romil.</em><br />I build software,<br />curious about AI.</h1>
       <p className="how">Press the red button.<br />Then follow the wire.<br />It goes all the way back to school.</p>
       <p className="hand note" data-on={on} key={on}>{on ? 'it works! now scroll' : 'press the red one'}
         <svg viewBox="0 0 90 60" aria-hidden="true"><path d={on ? 'M45 4C58 18 32 32 45 54M34 43L45 55L56 42' : 'M86 40C62 56 30 48 6 22M8 42L5 20L27 24'} /></svg>

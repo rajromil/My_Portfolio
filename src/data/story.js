@@ -103,8 +103,8 @@ export const chapters = [
   },
   {
     cover: 'socket', year: '2027', short: 'Next',
-    title: 'This socket is free', sub: 'I graduate in 2027',
-    read: ['The wire has been through a school, a stage and an office. This socket is empty on purpose.', 'I graduate in 2027 and I am looking for a team to plug into. Backend systems, data pipelines and useful AI tools are my kind of work.'],
+    title: 'This socket is free', sub: 'Looking for software and AI roles, from 2027',
+    read: ['The wire has been through a school, a stage and an office. This socket is empty on purpose.', 'I graduate in 2027 and want to be a software developer. What I most want to explore is AI: the tools, the research, and what they can do for real people.'],
   },
 ];
 
@@ -119,7 +119,7 @@ export const projects = [
   {
     name: 'Skill Forge', art: 'forge',
     text: 'Give it your resume and the job you want. It tells you what is missing, and how to learn it.',
-    detail: 'Two analyses run side by side in Go. A Postgres queue handles the slow work, and the interview questions are found by meaning as well as by keyword.',
+    detail: 'This is where I get hands-on with AI. Two agents, written in Go, study your fit and your gaps side by side. A RAG pipeline then finds interview questions by meaning as well as by keyword.',
     tech: 'Go, Next.js, TypeScript, PostgreSQL, Redis, Gemini',
     links: [{ label: 'Code', href: 'https://github.com/rajromil/SkillForge' }],
   },
@@ -160,15 +160,16 @@ export const profiles = [
 ];
 
 export const about = [
-  'I study electronics, but most of what I build is software. Show me something slow that people still do by hand, and I will want to fix it.',
+  'I study electronics, but software is what I want to do. Show me something slow that people still do by hand, and I will want to fix it.',
+  'Lately, AI is what I am most curious about. I was picked for Amazon ML Summer School, I built Skill Forge with agents and RAG, and I want to go deeper, into the research as well as the tools.',
   'Off the screen, I act. With Ehsaas, our dramatics society, I have played key roles, coordinated stage plays and run things backstage. It turns out a rehearsal and a code review have a lot in common.',
 ];
 
 export const skills = [
   ['Languages', 'Python, Java, C, C++, JavaScript, TypeScript, Go, SQL'],
+  ['AI', 'RAG, multi-agent systems, embeddings, Gemini API'],
   ['Backend', 'Spring Boot, Node.js, Express, REST APIs, webhooks'],
   ['Frontend', 'React, Next.js, Tailwind CSS'],
   ['Data', 'PostgreSQL, MySQL, MongoDB, Redis'],
   ['Infrastructure', 'Docker, Kubernetes, CI/CD, Amazon S3, Nginx'],
-  ['AI', 'RAG, multi-agent systems, embeddings, Gemini API'],
 ];
