@@ -2,26 +2,34 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { chapters } from '../data/story';
 import Cover from './Covers';
 import Flight from './Flight';
+import Photo from './Photo';
 import Wire from './Wire';
 import { sound } from './jet';
 import { clamp, reduced, smooth, wireExit } from './wire';
 
+const small = (name) => `photos/small/${name}.webp`;
+
 const Card = ({ c, i }) => {
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
-  const photos = (c.photos || []).map((src, n) => <img className="cover" key={src} src={src} alt={`${c.sub}, photo ${n + 1}`} />);
-  const art = <Cover key="art" kind={c.cover} />;
+  const photos = (c.photos || []).map((p) => ({ key: p.name, thumb: small(p.name), label: p.alt, view: <Photo key={p.name} {...p} /> }));
+  const art = { key: 'art', label: 'the drawing', view: <Cover key="art" kind={c.cover} /> };
   const slides = c.artFirst ? [art, ...photos] : [...photos, art];
   return (
     <article className="chapter" data-i={i}>
       <div className={`flip${open ? ' open' : ''}`}>
-        <div className="front" inert={open}>{slides[at]}{slides.length > 1 && <button type="button" className="next" aria-label={`Next picture, ${at + 1} of ${slides.length} showing`} onClick={() => setAt((at + 1) % slides.length)}>{at + 1}/{slides.length} →</button>}<button type="button" className="read" onClick={() => setOpen(true)}>Read it</button><span>{c.year}</span></div>
+        <div className="front" inert={open}>{slides[at].view}<button type="button" className="read" onClick={() => setOpen(true)}>Read it</button><span>{c.year}</span></div>
         <div className="back" inert={!open}>
           {c.read?.map((t) => <p key={t}>{t}</p>)}
           {c.list && <dl>{c.list.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
           <button type="button" onClick={() => setOpen(false)}>Turn back</button>
         </div>
       </div>
+      {slides.length > 1 && (
+        <div className="picks" role="group" aria-label="Pictures">
+          {slides.map((s, n) => <button type="button" key={s.key} aria-label={`Show ${s.label}`} aria-pressed={n === at} onClick={() => { setOpen(false); setAt(n); }}>{s.thumb ? <img src={s.thumb} alt="" width="96" height="96" loading="lazy" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-5L16 4.5l3.5 3.5L9 18.5z" /></svg>}</button>)}
+        </div>
+      )}
       <h3>{c.title}</h3><p>{c.sub}</p>
     </article>
   );

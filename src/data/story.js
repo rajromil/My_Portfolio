@@ -1,8 +1,8 @@
 // Everything the site says lives in this file.
 //
-// To use photos for a chapter, put them in public/photos/ and add
-//   photos: ['photos/first.jpg', 'photos/second.jpg']
-// to that chapter. They come first on the card, and the drawn cover becomes the last picture.
+// To use a photo in a chapter, put it in public/photos/ as name.webp, with a 96px copy in public/photos/small/,
+// and add  { name, alt, note, look, at }  to that chapter's `photos`. See components/Photo.jsx for the looks.
+// `artFirst: true` shows the drawing before the photos.
 // Set  artFirst: true  to keep the drawn cover in front.
 // To add a certificate, set  certificate: 'photos/your-file.jpg'  on the achievement.
 
@@ -21,21 +21,36 @@ export const chapters = [
   {
     cover: 'chalk', artFirst: true, year: '2020', short: 'Class 10',
     title: 'It switched on here', sub: 'Class 10, Carmel Convent School',
+    photos: [
+      { name: 'carmel-band', look: 'print', page: '#2f4a41', alt: 'Romil’s school squad in red berets and sashes', note: 'berets and sashes' },
+      { name: 'carmel-school', alt: 'Carmel Convent School', note: 'where it started' },
+    ],
     read: ['I finished Class 10 at Carmel Convent School with 93.4% in the ICSE boards.', 'This is as far back as the wire goes.'],
   },
   {
     cover: 'exam', artFirst: true, year: '2022', short: 'Class 12',
     title: 'Darken one circle only', sub: 'Class 12, Subhash Public School',
+    photos: [
+      { name: 'subhash', alt: 'Subhash Public School', note: 'my Class 12 address', at: '0 50%' },
+    ],
     read: ['Science at Subhash Public School, 90.4% in the CBSE boards.', 'One more exam stood between me and college.'],
   },
   {
     cover: 'gate', artFirst: true, year: 'JEE', short: 'Qualified',
     title: 'One more gate to pass', sub: 'Qualified JEE, got into BIT Mesra',
+    photos: [
+      { name: 'jee-prep', alt: 'A page of JEE physics problems with earphones lying on it', note: 'my whole JEE, in one photo', at: '50% 18%' },
+    ],
     read: ['After Class 12 I took the JEE, and I qualified.', 'That is how I got into BIT Mesra.'],
   },
   {
     cover: 'postcard', year: '2023', short: 'BIT Mesra',
     title: 'The day I joined Mesra', sub: 'Electronics and Communication, BIT Mesra',
+    photos: [
+      { name: 'mesra-wide', look: 'card', alt: 'The main building of BIT Mesra' },
+      { name: 'mesra-me', alt: 'Romil in front of the main building of BIT Mesra', note: 'that is me, very happy', at: '50% 12%' },
+      { name: 'mesra-front', alt: 'BIT Mesra seen from the front', at: '50% 40%' },
+    ],
     read: ['I joined Birla Institute of Technology, Mesra in 2023 for a B.Tech in electronics and communication.', 'My CGPA is 8.9, and I graduate in 2027.'],
   },
   {
@@ -46,11 +61,20 @@ export const chapters = [
   {
     cover: 'stage', year: 'Ehsaas', short: 'Dramatics',
     title: 'Then I got a stage', sub: 'Ehsaas Dramatics Society, coordinator and actor',
+    photos: [
+      { name: 'stage-duo', look: 'curtain', alt: 'Romil and another actor in a scene on stage', at: '50% 22%' },
+      { name: 'stage-abhinay', look: 'curtain', alt: 'Romil on stage under the word abhinay, Hindi for acting', at: '50% 6%' },
+      { name: 'stage-floor', look: 'curtain', alt: 'Romil acting on the floor of the stage', at: '50% 70%' },
+    ],
     read: ['I act in key roles and coordinate our stage plays.', 'That means leading productions, running rehearsals and managing everything backstage.'],
   },
   {
     cover: 'nss', year: 'NSS', short: 'Treasurer',
     title: 'Someone had to keep the accounts', sub: 'National Service Scheme, Joint Treasurer',
+    photos: [
+      { name: 'nss-jubilee', look: 'print', page: '#17365f', alt: 'NSS volunteers at the Platinum Jubilee of BIT Mesra', note: 'Platinum Jubilee crew' },
+      { name: 'nss-steps', look: 'print', page: '#a8322b', alt: 'The NSS team on the steps of BIT Mesra', note: 'everybody, say NSS' },
+    ],
     read: ['I managed the money for our social events.', 'I also volunteered at the Jubilee Celebration, where the President of India was chief guest.'],
   },
   {
@@ -61,6 +85,11 @@ export const chapters = [
   {
     cover: 'scope', year: 'ECE', short: 'Tech-A-Thon',
     title: 'Back to the signals', sub: 'ECE Society, Software Coordinator',
+    photos: [
+      { name: 'ece-talk', look: 'scope', alt: 'Romil giving a talk on satellites' },
+      { name: 'ece-code', alt: 'Romil helping a student with code', note: 'have you tried a semicolon?', at: '50% 30%' },
+      { name: 'ece-help', alt: 'Romil helping a student at a laptop', note: 'okay, run it now', at: '50% 30%' },
+    ],
     read: ['We ran coding events and quizzes for Tech-A-Thon, with more than 3,000 participants.', 'I also helped run contests and programming workshops for juniors.'],
   },
   {
@@ -68,6 +97,10 @@ export const chapters = [
     flight: { from: { code: 'IXR', city: 'Ranchi' }, to: { code: 'HYD', city: 'Hyderabad' }, note: 'off to my internship!' },
     cover: 'hyderabad', year: '2026', short: 'Arcesium',
     title: 'My first real engineering job', sub: 'Arcesium, Hyderabad, May to July',
+    photos: [
+      { name: 'arcesium-me', alt: 'Romil at the Arcesium office in Hyderabad', at: '50% 7%' },
+      { name: 'arcesium-gang', look: 'print', page: '#f2a51f', alt: 'Romil and the other interns in Arcesium T-shirts', note: 'same T-shirt, same table' },
+    ],
     read: ['I spent the summer as a software engineering intern, writing Python tools that took over slow manual work.', '81 commits and 9 merged requests, across 3 repositories. The details are just below.'],
   },
   {
@@ -77,19 +110,13 @@ export const chapters = [
   },
 ];
 
-// The photo line. Entries without a `src` show only in the preview build, as a list of what to send.
+// The photo line. It shows once it has three photos.
 export const shots = [
-  { caption: 'school, Class 10' },
-  { caption: 'Class 12 farewell' },
-  { caption: 'the day I joined Mesra' },
-  { caption: 'hostel people' },
-  { caption: 'me, one good evening', src: 'romil.webp' },
-  { caption: 'on stage with Ehsaas' },
-  { caption: 'an NSS day' },
-  { caption: 'the 180DC team' },
-  { caption: 'Tech-A-Thon' },
-  { caption: 'first day at Arcesium' },
-  { caption: 'the intern gang' },
+  { caption: 'me and the trophy', src: 'photos/trophy.webp' },
+  { caption: 'boat, hill, no laptop', src: 'photos/boat-look.webp' },
+  { caption: 'posing under palms', src: 'photos/campus-palms.webp' },
+  { caption: 'still on that boat', src: 'photos/boat-hill.webp' },
+  { caption: 'one good evening', src: 'photos/evening.webp' },
 ];
 
 export const internship = [

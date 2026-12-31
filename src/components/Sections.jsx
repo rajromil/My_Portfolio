@@ -60,7 +60,7 @@ const Achievements = () => {
 const About = () => (
   <section className="about" id="about">
     <Via x={34} y={9} mx={55} my={5} /><Via x={22} y={35} mx={60} my={20} /><Via x={24} y={72} mx={98} my={40} /><Via x={26} y={86} mx={97} my={84} />
-    <figure><img src={person.photo} alt="Romil in a red kurta, smiling, in a garden at night" /><figcaption className="hand">me, not debugging</figcaption></figure>
+    <figure><img src={person.photo} alt="Romil in sunglasses and a maroon shirt, arms crossed, smiling on campus" /><figcaption className="hand">me, not debugging</figcaption></figure>
     <div>
       <h2>Mostly circuits, <em>some drama</em></h2>
       {about.map((t) => <p key={t}>{t}</p>)}

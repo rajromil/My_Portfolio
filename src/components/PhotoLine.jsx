@@ -2,10 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { shots } from '../data/story';
 import { reduced } from './wire';
 
-// Visitors only see real photos. The preview build also shows what is still to come.
-const prints = import.meta.env.MODE === 'preview' ? shots : shots.filter((s) => s.src);
+const prints = shots;
 const STEP = 270;
-const TINTS = ['#e9c46a', '#b9cfe0', '#e8b4a6', '#c4d6ac', '#d8c6e2', '#e5d3b3'];
 
 export default function PhotoLine({ children }) {
   const strip = useRef(null);
@@ -47,9 +45,7 @@ export default function PhotoLine({ children }) {
           {prints.map((s, i) => (
             <figure key={s.caption} style={{ left: 40 + i * STEP, '--tilt': `${[-2.5, 1.8, -1, 3, -3.2, 1][i % 6]}deg` }}>
               <i className="peg" />
-              {s.src
-                ? <button type="button" aria-label={`Enlarge: ${s.caption}`} onClick={() => { setOpen(s); box.current.showModal(); }}><img src={s.src} alt={s.caption} loading="lazy" /></button>
-                : <div className="wanted" style={{ background: TINTS[i % 6] }}>photo to come</div>}
+              <button type="button" aria-label={`Enlarge: ${s.caption}`} onClick={() => { setOpen(s); box.current.showModal(); }}><img src={s.src} alt={s.caption} loading="lazy" /></button>
               <figcaption>{s.caption}</figcaption>
             </figure>
           ))}
