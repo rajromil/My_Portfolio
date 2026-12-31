@@ -36,11 +36,8 @@ export const chapters = [
     read: ['Science at Subhash Public School, 90.4% in the CBSE boards.', 'One more exam stood between me and college.'],
   },
   {
-    cover: 'gate', artFirst: true, year: 'JEE', short: 'Qualified',
+    cover: 'gate', year: 'JEE', short: 'Qualified',
     title: 'One more gate to pass', sub: 'Qualified JEE, got into BIT Mesra',
-    photos: [
-      { name: 'jee-prep', alt: 'A page of JEE physics problems with earphones lying on it', note: 'my whole JEE, in one photo', at: '50% 18%' },
-    ],
     read: ['After Class 12 I took the JEE, and I qualified.', 'That is how I got into BIT Mesra.'],
   },
   {
