@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Head } from './Buddy';
 import { clamp } from './wire';
 
 // The jump between two chapters: a plane that takes off, flies and lands as the visitor scrolls.
@@ -33,6 +34,7 @@ const Hyderabad = () => (
 const Plane = () => (
   <svg className="plane" viewBox="0 0 320 130" aria-hidden="true">
     <g className="gear" fill="#33363a"><path d="M150 88h5v24h-5zM248 86h4v24h-4z" /><circle cx="146" cy="114" r="8" /><circle cx="160" cy="114" r="8" /><circle cx="250" cy="113" r="7" /></g>
+    <g className="rider" transform="translate(196 -12) scale(.68)"><Head /></g>
     <path fill="#a81a27" d="M22 8H50L92 54H40Z" /><path fill="#d3202f" d="M22 8H42L82 54H40Z" />
     <path fill="#dcdcd8" d="M176 60L132 34H116L142 62Z" />
     <path fill="#fbfbf8" d="M26 56C70 46 150 44 234 46C276 47 302 60 312 72C304 86 276 92 234 93C160 95 84 90 26 60Z" />
@@ -69,6 +71,8 @@ export default function Flight({ from, to, note, flyer }) {
       const tilt = path < 0 ? Math.max(-20, path * 0.6) : path * 0.2 - flare;
       plane.style.transform = `translate3d(${x - box.pw / 2}px,${y - box.ph * 0.93}px,0) rotate(${tilt}deg)`;
       plane.classList.toggle('up', height(p) > 0.35);
+      // He gets on for the flight and off again after it, so there is only ever one of him.
+      plane.classList.toggle('aboard', p > 0 && p < 1);
       shade.style.transform = `translate3d(${x - box.pw / 2}px,0,0) scaleX(${1 - height(p) * 0.5})`;
       shade.style.opacity = 0.3 * (1 - height(p));
       clip.setAttribute('width', Math.max(0, x - box.pw * 0.45));
