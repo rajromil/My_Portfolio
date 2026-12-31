@@ -1,8 +1,9 @@
 // Everything the site says lives in this file.
 //
-// To use a photo for a chapter, put it in public/photos/ and add
-//   photo: 'photos/your-file.jpg'
-// to that chapter. The photo then replaces the drawn cover.
+// To use photos for a chapter, put them in public/photos/ and add
+//   photos: ['photos/first.jpg', 'photos/second.jpg']
+// to that chapter. They come first on the card, and the drawn cover becomes the last picture.
+// Set  artFirst: true  to keep the drawn cover in front.
 // To add a certificate, set  certificate: 'photos/your-file.jpg'  on the achievement.
 
 export const person = {
@@ -18,18 +19,18 @@ export const person = {
 // `cover` picks the drawing in src/components/Covers.jsx.
 export const chapters = [
   {
-    cover: 'marks', year: '2020', short: 'Class 10',
+    cover: 'chalk', artFirst: true, year: '2020', short: 'Class 10',
     title: 'It switched on here', sub: 'Class 10, Carmel Convent School',
     read: ['I finished Class 10 at Carmel Convent School with 93.4% in the ICSE boards.', 'This is as far back as the wire goes.'],
   },
   {
-    cover: 'omr', year: '2022', short: 'Class 12',
+    cover: 'exam', artFirst: true, year: '2022', short: 'Class 12',
     title: 'Darken one circle only', sub: 'Class 12, Subhash Public School',
     read: ['Science at Subhash Public School, 90.4% in the CBSE boards.', 'After that came the entrance exams, and after those came BIT Mesra.'],
   },
   {
-    cover: 'scope', year: '2023', short: 'BIT Mesra',
-    title: 'I came for the signals', sub: 'Electronics and Communication, BIT Mesra',
+    cover: 'postcard', year: '2023', short: 'BIT Mesra',
+    title: 'The day I joined Mesra', sub: 'Electronics and Communication, BIT Mesra',
     read: ['I joined Birla Institute of Technology, Mesra in 2023 for a B.Tech in electronics and communication.', 'My CGPA is 8.9, and I graduate in 2027.'],
   },
   {
@@ -38,14 +39,24 @@ export const chapters = [
     read: ['I have solved more than 900 programming problems so far, across four sites.', 'My best contest so far put me 194th in the world, in CodeChef Starters 205.'],
   },
   {
-    cover: 'stage', year: '2025', short: 'The clubs',
-    title: 'Then I got a stage', sub: 'Four clubs, four very different jobs',
-    list: [
-      ['Ehsaas Dramatics Society', 'I act, and coordinate the stage plays.'],
-      ['ECE Society', 'Software Coordinator. We ran Tech-A-Thon for over 3,000 participants.'],
-      ['180 Degrees Consulting', 'Technical Consultant. I built the study resources module, used by over 500 students.'],
-      ['NSS', 'Joint Treasurer. I kept the accounts for our social events.'],
-    ],
+    cover: 'stage', year: 'Ehsaas', short: 'Dramatics',
+    title: 'Then I got a stage', sub: 'Ehsaas Dramatics Society, coordinator and actor',
+    read: ['I act in key roles and coordinate our stage plays.', 'That means leading productions, running rehearsals and managing everything backstage.'],
+  },
+  {
+    cover: 'nss', year: 'NSS', short: 'Treasurer',
+    title: 'Someone had to keep the accounts', sub: 'National Service Scheme, Joint Treasurer',
+    read: ['I managed the money for our social events.', 'I also volunteered at the Jubilee Celebration, where the President of India was chief guest.'],
+  },
+  {
+    cover: 'dc180', year: '180DC', short: 'Consulting',
+    title: 'A different angle', sub: '180 Degrees Consulting, Technical Consultant',
+    read: ['I built the study resources module of the website with React, Node.js and Express.', 'It gives more than 500 students their material at any hour.'],
+  },
+  {
+    cover: 'scope', year: 'ECE', short: 'Tech-A-Thon',
+    title: 'Back to the signals', sub: 'ECE Society, Software Coordinator',
+    read: ['We ran coding events and quizzes for Tech-A-Thon, with more than 3,000 participants.', 'I also helped run contests and programming workshops for juniors.'],
   },
   {
     cover: 'hyderabad', year: '2026', short: 'Arcesium',
@@ -57,6 +68,21 @@ export const chapters = [
     title: 'This socket is free', sub: 'I graduate in 2027',
     read: ['I am in my final year and looking for a team to plug into.', 'I like backend systems, data pipelines and AI tools that do something useful.'],
   },
+];
+
+// The photo line. Entries without a `src` show only in the preview build, as a list of what to send.
+export const shots = [
+  { caption: 'school, Class 10' },
+  { caption: 'Class 12 farewell' },
+  { caption: 'the day I joined Mesra' },
+  { caption: 'hostel people' },
+  { caption: 'me, one good evening', src: 'romil.webp' },
+  { caption: 'on stage with Ehsaas' },
+  { caption: 'an NSS day' },
+  { caption: 'the 180DC team' },
+  { caption: 'Tech-A-Thon' },
+  { caption: 'first day at Arcesium' },
+  { caption: 'the intern gang' },
 ];
 
 export const internship = [

@@ -6,10 +6,14 @@ import { clamp, reduced, smooth, wireExit } from './wire';
 
 const Card = ({ c, i }) => {
   const [open, setOpen] = useState(false);
+  const [at, setAt] = useState(0);
+  const photos = (c.photos || []).map((src, n) => <img className="cover" key={src} src={src} alt={`${c.sub}, photo ${n + 1}`} />);
+  const art = <Cover key="art" kind={c.cover} />;
+  const slides = c.artFirst ? [art, ...photos] : [...photos, art];
   return (
     <article className="chapter" data-i={i}>
       <div className={`flip${open ? ' open' : ''}`}>
-        <div className="front" inert={open}><Cover kind={c.cover} photo={c.photo} alt={c.sub} /><button type="button" onClick={() => setOpen(true)}>Read it</button><span>{c.year}</span></div>
+        <div className="front" inert={open}>{slides[at]}{slides.length > 1 && <button type="button" className="next" aria-label={`Next picture, ${at + 1} of ${slides.length} showing`} onClick={() => setAt((at + 1) % slides.length)}>{at + 1}/{slides.length} →</button>}<button type="button" className="read" onClick={() => setOpen(true)}>Read it</button><span>{c.year}</span></div>
         <div className="back" inert={!open}>
           {c.read?.map((t) => <p key={t}>{t}</p>)}
           {c.list && <dl>{c.list.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
@@ -67,10 +71,13 @@ export default function Story({ onChapter }) {
       const high = top - 26;
       const gap = (i) => (x[i] + x[i + 1]) / 2;
       const mid = (low + high) / 2;
-      setWire({ w: world.scrollWidth, h, d: smooth([
-        [w * wireExit(w), -1], [gap(0), mid], [x[1] - 20, low], [x[2] - 60, low - 6], [gap(2), mid], [x[3], high], [gap(3), mid], [x[4], low],
-        [gap(4), mid], [x[5], high], [gap(5), mid], [x[6] - 40, low], [world.scrollWidth - w * (w <= 820 ? 0.05 : 0.25), h + 1],
-      ]) });
+      const pts = [[w * wireExit(w), -1], [gap(0), mid]];
+      for (let i = 1; i < x.length; i++) {
+        pts.push([x[i], i % 2 ? low : high]);
+        if (i < x.length - 1) pts.push([gap(i), mid]);
+      }
+      pts.push([world.scrollWidth - w * (w <= 820 ? 0.05 : 0.25), h + 1]);
+      setWire({ w: world.scrollWidth, h, d: smooth(pts) });
       wake();
     };
     const focus = (e) => {
@@ -80,13 +87,15 @@ export default function Story({ onChapter }) {
       const r = c.getBoundingClientRect();
       if (r.left < 0 || r.right > window.innerWidth) window.scrollTo(0, el.offsetTop + clamp(c.offsetLeft - 60, 0, travel));
     };
+    const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }), { threshold: 0.6 });
+    cards.forEach((c) => seen.observe(c));
     const ro = new ResizeObserver(size);
     ro.observe(pin);
     ro.observe(cards[0]);
     window.addEventListener('scroll', wake, { passive: true });
     pin.addEventListener('scroll', wake, { passive: true });
     pin.addEventListener('focusin', focus);
-    return () => { ro.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', wake); pin.removeEventListener('scroll', wake); pin.removeEventListener('focusin', focus); };
+    return () => { seen.disconnect(); ro.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', wake); pin.removeEventListener('scroll', wake); pin.removeEventListener('focusin', focus); };
   }, [onChapter]);
 
   const progress = useCallback(() => {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { about, achievements, internship, person, profiles, projects, skills } from '../data/story';
 import { ProjectArt } from './Covers';
+import PhotoLine from './PhotoLine';
 import Wire from './Wire';
 import { smooth } from './wire';
 
@@ -102,5 +103,5 @@ export default function Sections() {
     const r = root.current.getBoundingClientRect();
     return (window.innerHeight * 0.6 - r.top) / (r.height - window.innerHeight * 0.4);
   }, []);
-  return <div className="rest" ref={root}><Wire d={wire.d} width={wire.w} height={wire.h} progress={progress} /><Internship /><Projects /><Achievements /><About /><Contact /></div>;
+  return <div className="rest" ref={root}><Wire d={wire.d} width={wire.w} height={wire.h} progress={progress} /><Internship /><Projects /><Achievements /><PhotoLine><Via x={90} y={10} mx={97} /><Via x={96} y={50} /><Via x={78} y={98} mx={90} /></PhotoLine><About /><Contact /></div>;
 }

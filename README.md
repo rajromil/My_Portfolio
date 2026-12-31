@@ -8,7 +8,8 @@ The site tells Romil's story as one circuit. Press the button on the 3D board, t
 
 All text and links are in `src/data/story.js`.
 
-- **Add a photo to a chapter:** put it in `public/photos/` and set `photo: 'photos/your-file.jpg'` on that chapter. It replaces the drawn cover.
+- **Add photos to a chapter:** put them in `public/photos/` and set `photos: ['photos/one.jpg', 'photos/two.jpg']` on that chapter. Visitors flick through them on the card.
+- **Add to the photo line:** set `src` on an entry in `shots`. The section appears on the live site once it has three photos. `npm run build:preview` also shows the ones still missing.
 - **Add a certificate:** set `certificate: 'photos/your-file.jpg'` on the achievement.
 - The board is in `src/components/board3d.js`, the drawn covers in `src/components/Covers.jsx`, and the styles in `src/index.css`.
 

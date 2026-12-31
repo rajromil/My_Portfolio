@@ -1,25 +1,8 @@
+import Chalkboard from './Chalkboard';
+import ExamPaper from './ExamPaper';
+
 // Drawn covers for chapters that have no photo yet.
 const seeded = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-
-const Marks = () => (
-  <div className="cover marks">
-    <p>Name: <i>Romil Raj</i></p><p>Class: <i>10</i></p><p>School: <i>Carmel Convent</i></p>
-    <b>93.4%<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 66C18 26 82 6 128 16C182 26 196 66 160 92C120 118 34 112 22 74C16 50 52 22 104 12" /></svg></b>
-  </div>
-);
-
-// The filled circles draw the year, one 3 by 5 digit at a time.
-const DIGITS = { 2: '111001111100111', 0: '111101101101111' };
-const Omr = () => {
-  const dots = [];
-  for (let r = 0; r < 9; r++) for (let c = 0; c < 21; c++) {
-    const d = Math.floor((c - 2) / 4.5);
-    const x = c - 2 - Math.round(d * 4.5);
-    const on = r > 1 && r < 7 && d >= 0 && d < 4 && x >= 0 && x < 3 && DIGITS['2022'[d]][(r - 2) * 3 + x] === '1';
-    dots.push(<g key={`${r}-${c}`}><circle cx={c * 20 + 14} cy={r * 20 + 14} r="7" className={on ? 'on' : ''} />{!on && <text x={c * 20 + 14} y={r * 20 + 17}>{'ABCD'[c % 4]}</text>}</g>);
-  }
-  return <div className="cover omr"><p>Use HB pencil only. Darken one circle completely.</p><svg viewBox="0 0 428 188" aria-hidden="true">{dots}</svg><i>90.4%</i></div>;
-};
 
 const wave = (f) => Array.from({ length: 161 }, (_, i) => `${i ? 'L' : 'M'}${i * 5} ${200 - f(i / 160) * 92}`).join('');
 const Scope = () => (
@@ -28,7 +11,7 @@ const Scope = () => (
       <path className="grid" d={`${Array.from({ length: 11 }, (_, i) => `M${i * 80} 0V400`).join('')}${Array.from({ length: 6 }, (_, i) => `M0 ${i * 80}H800`).join('')}`} />
       <path className="trace" d={wave((t) => Math.sin(t * 31.4) * (0.55 + 0.45 * Math.sin(t * 6.283)))} />
     </svg>
-    <em>Mesra</em>
+    <em>Tech-A-Thon</em><img src="ece-society-logo.webp" alt="" />
   </div>
 );
 
@@ -42,9 +25,27 @@ const Stage = () => (
   <div className="cover stage">
     <div className="beam" /><div className="drape" /><div className="drape right" />
     <em>Ehsaas</em>
-    <p><img src="ece-society-logo.webp" alt="" /><img src="180degrees-logo.jpg" alt="" /><img src="nss-logo.webp" alt="" /></p>
+    <img src="ehsaas-dramatics-logo.jpg" alt="" />
   </div>
 );
+
+const Postcard = () => (
+  <div className="cover postcard">
+    <svg className="mark" viewBox="0 0 200 110" aria-hidden="true"><circle cx="52" cy="55" r="44" /><circle cx="52" cy="55" r="31" /><text x="52" y="53">MESRA</text><text x="52" y="68">2023</text><path d="M100 30q12 -9 24 0t24 0t24 0t24 0M100 48q12 -9 24 0t24 0t24 0t24 0M100 66q12 -9 24 0t24 0t24 0t24 0" /></svg>
+    <div className="stamp"><svg viewBox="0 0 80 92" aria-hidden="true"><path fill="#1f6b4d" d="M0 0h80v92H0z" /><circle fill="#f2a51f" cx="56" cy="24" r="10" /><path fill="#134a35" d="M0 62L24 38L42 58L58 44L80 66V92H0z" /><path fill="#f4efdf" d="M22 62h36v18H22zM34 50h12v30H34z" /></svg></div>
+    <p>I got in!<br />Love,<br /><b>Romil</b></p>
+    <address>To<span>Home</span><span /><span /></address>
+  </div>
+);
+
+const Nss = () => (
+  <div className="cover nss">
+    <svg viewBox="-100 -100 200 200" aria-hidden="true"><g className="turn"><circle r="92" /><circle className="hub" r="18" />{Array.from({ length: 8 }, (_, i) => <path key={i} transform={`rotate(${i * 45})`} d="M-4 -18L-7 -84H7L4 -18Z" />)}{Array.from({ length: 24 }, (_, i) => <circle className="stud" key={i} r="2.6" transform={`rotate(${i * 15}) translate(0 -92)`} />)}</g></svg>
+    <em>Not me,<br />but you</em><img src="nss-logo.webp" alt="" />
+  </div>
+);
+
+const Dc180 = () => <div className="cover dc"><b>180°</b><i>same thing, other way up</i><img src="180degrees-logo.jpg" alt="" /></div>;
 
 const Hyderabad = () => (
   <div className="cover hyd">
@@ -66,9 +67,8 @@ const Socket = () => (
   </div>
 );
 
-const covers = { marks: Marks, omr: Omr, scope: Scope, ticks: Ticks, stage: Stage, hyderabad: Hyderabad, socket: Socket };
-export default function Cover({ kind, photo, alt }) {
-  if (photo) return <img className="cover" src={photo} alt={alt} />;
+const covers = { chalk: Chalkboard, exam: ExamPaper, postcard: Postcard, scope: Scope, ticks: Ticks, stage: Stage, nss: Nss, dc180: Dc180, hyderabad: Hyderabad, socket: Socket };
+export default function Cover({ kind }) {
   const Art = covers[kind];
   return <Art />;
 }
